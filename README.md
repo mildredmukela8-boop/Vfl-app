@@ -1,6 +1,6 @@
 # FEN VFL Predictor v26.2 — Cloudflare Pages
 
-. Static Cloudflare Pages bundle. `index.html` is at the ZIP root.
+Static Cloudflare Pages bundle. `index.html` is at the ZIP root.
 
 ## Deploy
 Upload this ZIP directly to a Cloudflare Pages project using Direct Upload. No build command or output-directory setting is required. This archive excludes `wrangler.toml`, Wrangler files, and Worker directories.
