@@ -229,6 +229,9 @@ background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7
 <meta name="color-scheme" content="dark">
 <meta name="description" content="FEN independent historical scoring intelligence for VFL Over 2.5">
 
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -239,7 +242,7 @@ background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7
    handler only touches same-origin app-shell files; live API calls to
    realnaps always go straight to the network. */
 window.addEventListener('load', function () {
-    /* single-file build: no service worker */
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function (e) { console.log('[PWA] service worker failed', e); });
   /* Keep the top install action visible even inside browsers that do not expose
      beforeinstallprompt (for example, some in-app browser tabs). */
   window.addEventListener('beforeinstallprompt', function (e) {
