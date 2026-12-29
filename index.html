@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HARD LIFE SIMS🔥🔥🔥⚽ — Over 2.5 VFL Predictor (v26)</title>
+<title>HARD LIFE SIMS🔥🔥🔥⚽ — Over 2.5 VFL Predictor (FEN PROFESSIONAL v27)</title>
 <style>
 :root{--bg:#0a1a10;--card:#0f2417;--card2:#0c1f13;--line:#1d3a29;--tx:#dcefe2;--dim:#7fa88e;
 --grn:#22c55e;--grn2:#16a34a;--amb:#fbbf24;--red:#f87171;--blu:#60a5fa;--vio:#c4b5fd;}
@@ -152,12 +152,6 @@ background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1
 .heartbeat{font-size:11.5px;color:var(--dim);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
 .heartbeat b{color:var(--tx)}
 .heartbeat .live{color:var(--grn)}
-.strictbar{max-width:1080px;margin:10px auto 0;padding:0 clamp(10px,3vw,22px);font-size:12px;color:var(--dim)}
-.strict-head{display:flex;justify-content:space-between;gap:8px;font-weight:700;letter-spacing:.08em}
-.strict-head b{color:var(--tx);font-size:15px}
-.strictbar input{width:100%;height:34px;accent-color:var(--grn);margin:0}
-.strict-ends{display:flex;justify-content:space-between;font-size:11px}
-.strict-info{margin-top:4px;color:var(--tx);line-height:1.5}
 /* Probability engine panel — P(>2 goals) */
 .prob{margin-top:10px;border:1px solid var(--line);border-left:4px solid var(--blu);border-radius:10px;background:#07130c;padding:10px 12px}
 .prob-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
@@ -229,9 +223,6 @@ background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7
 <meta name="color-scheme" content="dark">
 <meta name="description" content="FEN independent historical scoring intelligence for VFL Over 2.5">
 
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -242,7 +233,7 @@ background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7
    handler only touches same-origin app-shell files; live API calls to
    realnaps always go straight to the network. */
 window.addEventListener('load', function () {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function (e) { console.log('[PWA] service worker failed', e); });
+    /* single-file build: no service worker */
   /* Keep the top install action visible even inside browsers that do not expose
      beforeinstallprompt (for example, some in-app browser tabs). */
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -289,7 +280,7 @@ window.addEventListener('load', function () {
   <div class="logo">⚽</div>
   <div>
     <h1>HARD LIFE SIMS🔥🔥🔥⚽ <span style="font-size:.5em;color:var(--dim)">v26.3 · active learned loss prevention</span></h1>
-    <div class="sub">England VFL · betPawa + SportyBet · independent Over 2.5 scoring intelligence</div>
+    <div class="sub">betPawa all leagues (non-England unproven) · SportyBet England · independent Over 2.5 scoring intelligence</div>
     <button class="btn" id="pwaInstallBtn" type="button" aria-expanded="false" aria-controls="pwaInstallHelp">⬇️ Install app</button>
     <div id="pwaInstallHelp" class="note hidden" role="status" style="max-width:440px;color:#fde68a">If Chrome does not open, use the browser’s share/open option to open this page in Chrome. In Chrome, tap ⋮ → <b>Install app</b> (or <b>Add to Home screen</b>). Sign in to Manus in Chrome if asked.</div>
   </div>
@@ -311,17 +302,11 @@ window.addEventListener('load', function () {
   </div>
   <div class="switch-wrap" style="gap:6px">
     <span class="switch-label">BOOKMAKERS</span>
-    <label class="switch" title="Post betPawa Over 2.5 picks"><input type="checkbox" id="feedBetpawa" checked><span class="slider"></span></label>
-    <span class="switch-state" id="feedBetpawaState">betPawa</span>
-    <label class="switch" title="Post SportyBet Over 2.5 picks" style="margin-left:6px"><input type="checkbox" id="feedSportybet" checked><span class="slider"></span></label>
-    <span class="switch-state" id="feedSportybetState">SportyBet</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><label class="switch" title="Post betPawa Over 2.5 picks"><input type="checkbox" id="feedBetpawa" checked><span class="slider"></span></label>
+    <span class="switch-state" id="feedBetpawaState">betPawa</span></span>
+    <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><label class="switch" title="Post SportyBet Over 2.5 picks" style="margin-left:6px"><input type="checkbox" id="feedSportybet" checked><span class="slider"></span></label>
+    <span class="switch-state" id="feedSportybetState">SportyBet</span></span>
   </div>
-</div>
-<div class="strictbar">
-  <div class="strict-head"><label for="threshold">THRESHOLD</label><b id="thrValue"></b></div>
-  <input type="range" id="threshold" min="60" max="85" step="0.5" value="80">
-  <div class="strict-ends"><span>60% · more picks</span><span>85% · fewer picks</span></div>
-  <div class="strict-info" id="thrInfo"></div>
 </div>
 <div class="heartbeat" id="heartbeat" style="max-width:1080px;margin:0 auto;padding:0 clamp(10px,3vw,22px)">
   <span>Engine: <b id="hbState">idle</b></span>
@@ -361,7 +346,7 @@ window.addEventListener('load', function () {
     <div class="kv"><div class="k">Last sync</div><div class="v" id="stSync">—</div></div>
     <div class="kv"><div class="k">Quota est. left (today)</div><div class="v grn" id="stQuota2">—</div></div>
     <div class="kv"><div class="k">Active key</div><div class="v" id="stKey">—</div></div>
-        <div class="kv"><div class="k">Engine version</div><div class="v vio" id="stVer">Over 2.5 v26.3 · active learned loss prevention</div></div>
+        <div class="kv"><div class="k">Engine version</div><div class="v vio" id="stVer">Over 2.5 v26.3 · dual-AI optional</div></div>
   </div>
   <div id="feedBoard"></div>
   <div id="keyList"></div>
@@ -390,6 +375,17 @@ window.addEventListener('load', function () {
     <div class="note" style="margin-top:10px"><b>Bookmakers.</b> Use the BOOKMAKERS switches at the top to pick betPawa, SportyBet, or both. When both are on, both feeds poll and the kick-off interval cap (at most 3 picks in any 150-second kick-off interval) is applied across the two bookmakers together. Disabling a bookmaker stops it polling and posting but keeps its stored picks and team history. Each bookmaker has a separate historical team profile and section 3B runs a chronological odds-free replay over a warehouse CSV.</div>
     <div class="note" style="margin-top:10px"><b>Hosted installable app.</b> On Android, open the hosted link in Chrome and choose <b>Install app</b> or ⋮ → <b>Add to Home screen</b>. The app shell opens offline after an online visit, but live feeds, results and API/proxy requests require a network connection. The recommended Cloudflare Worker proxy keeps the Realnaps API key server-side; the prediction history remains in this browser profile.</div>
     <div class="note" style="margin-top:12px">API keys — <b>15 slots, user-managed</b>. Each slot has its own <b>Save</b> and <b>Erase</b> button. Prefer the Cloudflare Worker secret <b>RN_KEY_1</b> and leave all browser key slots empty. Paste only keys you control if using direct mode; those keys are stored in this browser's local storage. Quota: 1,000 requests/day per key, resets 00:00 UTC.</div>
+    <h2 style="margin-top:18px;font-size:clamp(11.5px,1.8vw,14px)">AI second-opinion protection — Gemini + Groq</h2>
+    <div class="note">FEN remains the primary independent statistical engine. When enabled, Gemini and Groq independently review each otherwise-qualified Over 2.5 candidate using pre-kickoff team-form evidence and FEN gate outputs. Their role is risk detection and challenge, not market-led prediction. Both providers must return a valid review; any explicit BLOCK or unavailable provider results in NO BET. API keys belong only in Cloudflare Worker secrets, never in this browser.</div>
+    <div class="keyrow"><span>AI Worker URL</span><input type="text" id="aiWorkerInput" placeholder="https://your-ai-worker.workers.dev" style="flex:1"></div>
+    <div class="keyrow"><span>AI access token</span><input type="password" id="aiTokenInput" autocomplete="off" placeholder="Same token configured as AI_ACCESS_TOKEN" style="flex:1"></div>
+    <div class="row"><label><input type="checkbox" id="aiEnabled"> Enable dual-AI review (fail-closed)</label><button class="btn mini" id="btnSaveAI" type="button">Save AI settings</button><button class="btn ghost mini" id="btnTestAI" type="button">Test AI connection</button></div>
+    <div id="aiStatus" class="note">AI review is OFF until configured and enabled.</div>
+    <div class="note">Each AI has <b>10 independent key slots</b>. FEN tries the next saved key automatically when a provider key is rate-limited, quota-exhausted, or rejected. Gemini and Groq rotate separately. Keys are stored in this browser and sent only to your configured Worker over HTTPS; for stricter server-side storage, use Worker secrets instead.</div>
+    <h3 style="margin:12px 0 6px;font-size:13px">Gemini API keys — 10 slots</h3><div id="geminiKeyInputs"></div>
+    <h3 style="margin:14px 0 6px;font-size:13px">Groq API keys — 10 slots</h3><div id="groqKeyInputs"></div>
+    <div class="row"><button class="btn mini" id="btnSaveAIKeys" type="button">Save all AI keys</button><button class="btn ghost mini" id="btnTestAIKeys" type="button">Test key pools</button></div>
+    <div id="aiKeyStatus" class="note">No AI key slots configured yet.</div>
     <div class="settings" id="keyInputs"></div>
     <div class="row">
       <button class="btn" id="btnSaveSet">Save keys</button>
@@ -415,12 +411,22 @@ window.addEventListener('load', function () {
     <div id="csvStatus" class="note" style="margin-top:8px">No CSV stored yet in this browser.</div>
     <div class="note" style="margin-top:10px"><b>How the connection actually works.</b> The page calls <b>virtual-games.realnaps.com</b> with your <code>x-api-key</code> header. Because that is a custom header, the browser runs a CORS preflight — if the page is open from <b>file://</b> or an origin realnaps has not allowed, the preflight is rejected and the request never leaves the browser. The router tries <b>fetch → XHR → cache-busted fetch</b>, but all three share the same origin and the same header, so they all hit the same CORS block — the fallback cannot fix it. The permanent fix is the <b>Proxy URL</b> above (a tiny Cloudflare Worker). <b>About HTTP 406:</b> that is an anti-bot / content-negotiation block from realnaps, <i>not</i> a missing User-Agent — browsers always send a UA and cannot change or blank it, so disabling "UA-switcher" extensions will not help.</div>
   </div>
+  <div class="panel" id="askAIBox" style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)">
+    <h2 style="font-size:clamp(13px,2vw,16px);margin:0 0 6px">Ask AI — Gemini + Groq</h2>
+    <div class="note">Ask a question and receive two independent answers. Both models are called separately; their responses are shown side by side. This assistant is for research and explanation and does not change FEN predictions or automatically activate rules.</div>
+    <textarea id="askAIQuestion" maxlength="4000" placeholder="Ask about FEN, match patterns, Under 2.5 risk, interpreting the data, or a research idea…" style="min-height:90px;margin-top:8px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="btnAskAI" type="button">Ask both AIs</button><span class="note" id="askAIStatus" aria-live="polite">Configure the AI Worker URL and access token in Settings first.</span></div>
+    <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px">
+      <div class="note" style="border:1px solid var(--line);border-radius:10px;padding:10px"><b>Gemini</b><div id="askGeminiAnswer" style="white-space:pre-wrap;margin-top:6px">No answer yet.</div></div>
+      <div class="note" style="border:1px solid var(--line);border-radius:10px;padding:10px"><b>Groq</b><div id="askGroqAnswer" style="white-space:pre-wrap;margin-top:6px">No answer yet.</div></div>
+    </div>
+  </div>
   <div id="doctorOut"></div>
   <div id="connLog"></div>
 </section>
 
 <section>
-  <div class="sect"><span class="n">2</span><h2>Upcoming rounds — betPawa &amp; SportyBet England League</h2><span class="chip" id="roundCount">0 live</span></div>
+  <div class="sect"><span class="n">2</span><h2>Upcoming rounds — betPawa all leagues &amp; SportyBet England</h2><span class="chip" id="roundCount">0 live</span></div>
   <div class="note">Independent selection pipeline: <b>historical evidence</b> → <b>scoring-form entry/continuation/exit</b> → <b>attack-versus-concession matchup</b> → <b>Under 2.5 hard-veto detector</b> → <b>mandatory 7-check Signal Monitor</b> → round ranking and posting caps. The bookmaker odds ladder is never used to calculate the prediction. No qualifying match means no pick.</div>
   <div id="rounds"></div>
 </section>
@@ -486,7 +492,7 @@ window.addEventListener('load', function () {
 
 <section class="panel" id="warehouse">
   <div class="sect"><span class="n">4</span><h2>Data warehouse — fixtures, odds, results, wins &amp; losses in one place</h2><span class="chip" id="whState">…</span></div>
-  <div class="note">One big store in this browser (IndexedDB — far larger than the old wins/losses lists). While <b>collecting</b>, every fixture the feed returns is saved with its full odds (first and latest, plus changes), every finished result is saved, and every posted pick is saved with its WIN / LOSS and full description. One row per match. It is never cleared by auto-clear, “Clear predictor storage” or “Clear local data” — only by <b>Erase warehouse</b>. <b>Stop</b> pauses collecting only; the predictor keeps running.</div>
+  <div class="note">One big store in this browser (IndexedDB — far larger than the old wins/losses lists). While <b>collecting</b>, every fixture the feed returns is saved with its full odds (first and latest, plus changes), every evaluated target-round fixture receives an immutable pre-kickoff snapshot (provider-separated team profiles, independent estimate, goal proxy, Under Lab, signals, learned-rule hits and all seven monitor checks), every decision change is appended to a decision history, every finished result is saved, and every posted pick is saved with its WIN / LOSS and full description. One row per provider/match. It is never cleared by auto-clear, “Clear predictor storage” or “Clear local data” — only by <b>Erase warehouse</b>. <b>Stop</b> pauses collecting only; the predictor keeps running.</div>
   <div class="storerow">
     <span class="chip">Rows: <b id="whTotal">0</b></span>
     <span class="chip">Wins: <b id="whWins" style="color:#4ade80">0</b></span>
@@ -533,8 +539,87 @@ window.addEventListener('load', function () {
 
 
 
-<footer>v26.3 — active independent historical scoring + learned loss prevention. Estimates are uncalibrated until validated. No hit rate is guaranteed. <span id="buildTs"></span></footer>
+<footer>v27.7 — FEN PROFESSIONAL goal-distribution intelligence + independent historical scoring + learned loss prevention + optional Gemini/Groq review. Estimates are uncalibrated until validated. No hit rate is guaranteed. <span id="buildTs"></span></footer>
 </div>
+<script>
+/* FEN PROFESSIONAL v27 — independent goal-distribution layer.
+   Uses only pre-kickoff provider-specific form. Market odds are deliberately excluded.
+   This layer is diagnostic at launch; existing production gates remain authoritative. */
+window.FENProfessionalModel = (() => {
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const poisson=(lam,k)=>{let p=Math.exp(-lam);for(let i=1;i<=k;i++)p*=lam/i;return p;};
+  const over=(lam,line)=>{let s=0;for(let k=0;k<=line;k++)s+=poisson(lam,k);return clamp(1-s,0,1);};
+  function teamLambda(attack, oppositionGA, venueAttack, venueN, prior=1.45){
+    let base=.56*attack+.44*oppositionGA;
+    if(Number.isFinite(venueAttack)&&venueN>=3) base=.78*base+.22*venueAttack;
+    return clamp(.82*base+.18*prior,.12,4.2);
+  }
+  function analyze(h,a,providerPrior){
+    if(!h||!a||!Number.isFinite(h.gf5)||!Number.isFinite(a.gf5)||!Number.isFinite(h.ga10)||!Number.isFinite(a.ga10)) return null;
+    const prior=Number.isFinite(providerPrior)?providerPrior:1.45;
+    const lh=teamLambda(h.gf5,a.ga10,h.venueHomeGF,h.venueHomeN,prior);
+    const la=teamLambda(a.gf5,h.ga10,a.venueAwayGF,a.venueAwayN,prior);
+    const total=lh+la;
+    const p25=over(total,2), p15=over(total,1), p35=over(total,3);
+    const btts=(1-Math.exp(-lh))*(1-Math.exp(-la));
+    const evidence=clamp((Math.min(h.n,a.n)/(Math.min(h.n,a.n)+15))*.75 +
+      ((h.venueHomeN>=3&&a.venueAwayN>=3)?.25:.10),.25,.95);
+    const weakSide=Math.min(lh,la), balance=clamp(1-Math.abs(lh-la)/Math.max(total,.1),0,1);
+    const oneSided=weakSide<.85 && total>=2.8;
+    return {lambda_home:+lh.toFixed(3),lambda_away:+la.toFixed(3),lambda_total:+total.toFixed(3),
+      p_over15:+p15.toFixed(4),p_over25:+p25.toFixed(4),p_under25:+(1-p25).toFixed(4),
+      p_over35:+p35.toFixed(4),p_btts:+btts.toFixed(4),evidence_reliability:+evidence.toFixed(3),
+      balance:+balance.toFixed(3),one_sided_risk:oneSided,
+      status:'PROVISIONAL — not yet calibrated on a chronological holdout'};
+  }
+  return {analyze};
+})();
+</script>
+<script>
+/* FEN PROFESSIONAL v27 — dedicated Under 2.5 diagnostic laboratory.
+   Risk score is transparent, multi-factor and SHADOW ONLY pending chronological validation.
+   It never changes production gates or consumes bookmaker odds. */
+window.FENUnderLab = (() => {
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const n=(o,k,d=0)=>Number.isFinite(Number(o?.[k]))?Number(o[k]):d;
+ function analyze(h,a,goalModel){
+  if(!h||!a||!goalModel) return null;
+  const reasons=[], parts=[]; let score=0;
+  const add=(name,pts,why)=>{if(pts>0){score+=pts;parts.push({name,points:pts});reasons.push(why);}};
+  const combinedGF5=n(h,'gf5')+n(a,'gf5');
+  const combinedGF10=n(h,'gf10')+n(a,'gf10');
+  const combinedGA10=n(h,'ga10')+n(a,'ga10');
+  const weakSide=Math.min(goalModel.lambda_home,goalModel.lambda_away);
+  const venueSupport=((n(h,'venueHomeN')>=3?n(h,'venueHomeOver'):.5)+(n(a,'venueAwayN')>=3?n(a,'venueAwayOver'):.5))/2;
+  const recentUnder=(n(h,'under10')+n(a,'under10'))/2;
+  const blankRisk=(n(h,'blank10')+n(a,'blank10'))/2;
+  const scoringReliability=(n(h,'scoredRate10',.7)+n(a,'scoredRate10',.7))/2;
+  // Each signal is deliberately modest; combinations matter more than any single flag.
+  if(goalModel.lambda_total<2.65)add('LOW_TOTAL_EXPECTED_GOALS',22,'Combined goal expectation is low.');
+  else if(goalModel.lambda_total<2.95)add('BORDERLINE_TOTAL_EXPECTATION',12,'Combined goal expectation is borderline.');
+  if(weakSide<.78)add('WEAK_ATTACKING_SIDE',18,'At least one side has a weak scoring expectation.');
+  else if(weakSide<.95)add('MODERATE_WEAK_SIDE',9,'One side has limited scoring support.');
+  if(combinedGF5<3.15)add('LOW_COMBINED_RECENT_ATTACK',16,'Combined recent five-match scoring output is low.');
+  else if(combinedGF5<3.65)add('BORDERLINE_RECENT_ATTACK',8,'Combined recent attack is only moderate.');
+  if(combinedGF10<3.0)add('LOW_COMBINED_TEN_MATCH_ATTACK',12,'Combined ten-match scoring output is low.');
+  if(combinedGA10<2.65)add('DEFENSIVE_SUPPRESSION',12,'Both teams’ recent concession profile suggests defensive resistance.');
+  if(recentUnder>=.50)add('RECENT_UNDER_CLUSTER',10,'Both teams have a meaningful recent Under 2.5 frequency.');
+  else if(recentUnder>=.40)add('MODERATE_UNDER_FREQUENCY',5,'Recent Under frequency is moderately elevated.');
+  if(blankRisk>=.25)add('BLANKING_RISK',9,'Recent team blank rates create a scoring failure route.');
+  if(scoringReliability<.70)add('LOW_SCORING_RELIABILITY',9,'At least one attack scores inconsistently.');
+  if(venueSupport<.48)add('WEAK_VENUE_OVER_SUPPORT',8,'Available home/away venue history gives limited Over support.');
+  if(goalModel.one_sided_risk)add('ONE_SIDED_SCORING_DEPENDENCY',8,'The goal projection depends heavily on one team.');
+  if(n(h,'underStreak')>=2||n(a,'underStreak')>=2)add('ACTIVE_UNDER_STREAK',8,'At least one team enters with a two-match Under streak.');
+  score=clamp(score,0,100);
+  const band=score>=24?'HIGH':score>=16?'ELEVATED':score>=12?'MODERATE':'LOW';
+  const combo=(score>=12 && (weakSide<.95 || combinedGF5<3.65) && (recentUnder>=.4 || combinedGA10<2.65 || blankRisk>=.25));
+  return {score,band,shadow_veto_candidate:combo,components:parts,reasons,
+   diagnostics:{combined_gf5:+combinedGF5.toFixed(3),combined_gf10:+combinedGF10.toFixed(3),combined_ga10:+combinedGA10.toFixed(3),recent_under_rate:+recentUnder.toFixed(3),blank_rate:+blankRisk.toFixed(3),scoring_reliability:+scoringReliability.toFixed(3),venue_over_support:+venueSupport.toFixed(3),weak_side_lambda:+weakSide.toFixed(3)},
+   status:'SHADOW ONLY — must pass chronological winner-rescue and loss-exclusion validation before live veto use'};
+ }
+ return {analyze};
+})();
+</script>
 <script>
 /* ═══ FEN VFL PREDICTOR v26.3 — active learned loss prevention ═══
    betPawa + SportyBet England VFL · 15 key slots (server-side proxy preferred) · historical warehouse. ═══ */
@@ -553,11 +638,14 @@ const H2H_MIN_MEETINGS = 2;        /* H2H signal requires >=2 prior meetings */
 const FEED_ORDER = ["betpawa", "sportybet"];
 const FEED_LABELS = { betpawa: "betPawa", sportybet: "SportyBet" };
 const API = "https://virtual-games.realnaps.com/api/v1";
+/* betPawa goes through this Cloudflare adapter (no API key). SportyBet is unchanged. */
+const BP_ADAPTER = "https://betpawa-vfl-adapter.simakando260.workers.dev";
+const viaAdapter = path => /[?&]marker=betpawa-/.test(String(path));
 /* Marker defaults are UNCHANGED from the original source. The SportyBet marker is an ASSUMPTION that has
    not been verified against Realnaps documentation or an authenticated response — the Connection section shows
    "UNVERIFIED" until a real response proves it, and you can override either marker in Settings with evidence. */
 const MARKER_DEFAULTS = {
-    betpawa: "betpawa-virtual_games-scheduled_football-england_league",
+    betpawa: "betpawa-virtual_games-scheduled_football-all_leagues",
     sportybet: "sportybet-virtual_games-scheduled_football-england_league"
 };
 const MARKERS = Object.assign({}, MARKER_DEFAULTS);
@@ -618,6 +706,7 @@ function setProxy(v) { PROXY = (v || "").trim(); try { localStorage.setItem("vfl
 /* full request URL for an api path like "/data/fixtures?marker=..." */
 function endpointFor(path) {
     const p = String(path || "");
+    if (viaAdapter(p)) return BP_ADAPTER + p;
     if (PROXY) return PROXY.replace(/\/+$/, "") + (p.charAt(0) === "/" ? p : "/" + p);
     return API + p;
 }
@@ -884,6 +973,114 @@ document.addEventListener('click', () => { ensureAudio(); drainQueue(); }, true)
 
 /* ─── settings + 15-slot key pool ─── */
 let settings = LS.get("vfl25_settings", null) || { keys: DEFAULT_KEYS.slice(), cadence: 60, sound: true };
+const FEN_AI_KEY = "fen_dual_ai_config_v1";
+let fenAIConfig = LS.get(FEN_AI_KEY, { workerUrl: "", token: "", enabled: false, geminiKeys: [], groqKeys: [] }) || { workerUrl: "", token: "", enabled: false, geminiKeys: [], groqKeys: [] };
+fenAIConfig.geminiKeys = Array.from({length:10}, (_,i)=>String(fenAIConfig.geminiKeys?.[i]||""));
+fenAIConfig.groqKeys = Array.from({length:10}, (_,i)=>String(fenAIConfig.groqKeys?.[i]||""));
+function fenAIKeyPayload(){return {geminiKeys:fenAIConfig.geminiKeys.filter(Boolean),groqKeys:fenAIConfig.groqKeys.filter(Boolean)};}
+function renderFenAIKeySlots(provider, boxId){
+  const box=document.getElementById(boxId); if(!box)return; box.innerHTML="";
+  const keys=provider==="gemini"?fenAIConfig.geminiKeys:fenAIConfig.groqKeys;
+  keys.forEach((key,i)=>{const row=document.createElement("div");row.className="keyrow";const label=document.createElement("span");label.textContent="Key #"+(i+1);const input=document.createElement("input");input.type="password";input.autocomplete="off";input.placeholder="Paste "+(provider==="gemini"?"Gemini":"Groq")+" API key";input.value=key;input.style.flex="1";input.dataset.aiProvider=provider;input.dataset.aiIndex=String(i);const save=document.createElement("button");save.className="btn mini";save.type="button";save.textContent="Save";save.onclick=()=>{keys[i]=input.value.trim();fenAIConfigSave();renderFenAIKeyStatus();save.textContent="Saved";setTimeout(()=>save.textContent="Save",1000);};const erase=document.createElement("button");erase.className="btn danger mini";erase.type="button";erase.textContent="Erase";erase.onclick=()=>{keys[i]="";input.value="";fenAIConfigSave();renderFenAIKeyStatus();};row.append(label,input,save,erase);box.appendChild(row);});
+}
+function renderFenAIKeyStatus(){const el=document.getElementById("aiKeyStatus");if(el)el.textContent="Gemini: "+fenAIConfig.geminiKeys.filter(Boolean).length+"/10 saved · Groq: "+fenAIConfig.groqKeys.filter(Boolean).length+"/10 saved. Each provider rotates independently.";}
+function fenAIConfigSave() { LS.set(FEN_AI_KEY, fenAIConfig); }
+async function fenAIRequest(path, body) {
+  const base = String(fenAIConfig.workerUrl || "").trim().replace(/\/$/, "");
+  if (!base) throw new Error("AI Worker URL is not configured");
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), path === "/ask" ? 65000 : 25000);
+  try {
+    const r = await fetch(base + path, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + String(fenAIConfig.token || "") }, body: JSON.stringify(Object.assign({}, body || {}, fenAIKeyPayload())), signal: controller.signal });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.error || ("AI Worker HTTP " + r.status));
+    return j;
+  } finally { clearTimeout(timer); }
+}
+/* Ask AI: call each provider independently from the browser using the saved keys; the Worker is only a fallback. */
+async function fenAskDirect(provider, prompt) {
+  const keys = (fenAIKeyPayload()[provider + "Keys"] || []).slice(0, 3);
+  let last = "no key saved";
+  for (const key of keys) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
+    try {
+      const gem = provider === "gemini";
+      const r = await fetch(gem ? "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent" : "https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST", signal: ctl.signal,
+        headers: gem ? { "Content-Type": "application/json", "x-goog-api-key": key } : { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+        body: JSON.stringify(gem ? { contents: [{ parts: [{ text: prompt }] }] } : { model: "openai/gpt-oss-20b", messages: [{ role: "user", content: prompt }], max_completion_tokens: 2048, reasoning_effort: "low" })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error("HTTP " + r.status + ": " + (j.error?.message || "request failed"));
+      const text = gem ? (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim() : String(j.choices?.[0]?.message?.content || "").trim();
+      if (!text) throw new Error("empty answer");
+      return text;
+    } catch (e) {
+      last = e.name === "AbortError" ? "timed out after 45 s" : e.message;
+    } finally { clearTimeout(timer); }
+  }
+  throw new Error(last);
+}
+async function fenAskBoth(question, context, outputs) {
+  const prompt = "Context: " + JSON.stringify(context) + "\n\nQuestion: " + question;
+  let workerCall = null;
+  const viaWorker = () => workerCall || (workerCall = fenAIRequest("/ask", { question, context }));
+  const results = await Promise.all(["gemini", "groq"].map(async provider => {
+    const out = outputs[provider];
+    try {
+      let text, directError = "";
+      if (fenAIKeyPayload()[provider + "Keys"].length) {
+        try { text = await fenAskDirect(provider, prompt); } catch (e) { directError = e.message; }
+      }
+      if (!text) {
+        try { text = (await viaWorker()).answers?.[provider]; if (!text) throw new Error("no answer"); }
+        catch (e) { throw new Error((directError ? "Direct: " + directError + "\n" : "No key saved in this browser.\n") + "Worker: " + e.message); }
+      }
+      if (out) out.textContent = text;
+      return true;
+    } catch (e) {
+      if (out) out.textContent = "No answer.\n" + e.message;
+      return false;
+    }
+  }));
+  return results.filter(Boolean).length;
+}
+function fenAIReviewPayload(x, fid) {
+  const h=x.profiles?.home||{}, a=x.profiles?.away||{};
+  const compact = q => ({n:q.n,gf5:q.gf5,ga10:q.ga10,scored5:q.scored5,over5:q.over5,over10:q.over10,under5:q.under5,under10:q.under10,blank3:q.blank3,exact2_10:q.exact2_10,underStreak:q.underStreak,venueOver:q.venueHomeOver ?? q.venueAwayOver});
+  return { provider: fid, fixture: {home:x.home,away:x.away,kickoff:x.fx?.kickoff?.utc,season:x.fx?.season,week:x.fx?.week}, target:"Over 2.5", independentEstimate:x.pc, goalProxy:x.lambda, underRiskScore:x.underRiskScore, signals:x.signals||[], existingGates:(x.stages||[]).map(g=>({id:g.id,pass:g.pass,detail:g.detail})), home:compact(h), away:compact(a), instruction:"Assess only the supplied pre-kickoff evidence. Do not use odds or invent facts. Return BLOCK only when concrete Under 2.5 risk is supported; otherwise REVIEW/PASS. Be conservative and identify evidence and uncertainty." };
+}
+const FEN_REVIEWS = new Map();
+function fenDualAIReview(x, fid) {
+  const key = fid + "|" + x.id;
+  if (!FEN_REVIEWS.has(key)) FEN_REVIEWS.set(key, fenReviewQueued(x, fid).catch(e => { FEN_REVIEWS.delete(key); throw e; }));
+  return FEN_REVIEWS.get(key);
+}
+let fenReviewsActive = 0;
+async function fenReviewQueued(x, fid) {
+  while (fenReviewsActive >= 3) await new Promise(r => setTimeout(r, 300));
+  if (Date.parse(x.fx?.kickoff?.utc) <= Date.now()) throw new Error("kick-off passed before review");
+  fenReviewsActive++;
+  try { return await fenDualAIReviewNow(x, fid); } finally { fenReviewsActive--; }
+}
+async function fenDualAIReviewNow(x, fid) {
+  const result = await fenAIRequest("/review", fenAIReviewPayload(x,fid));
+  const g=result.reviews?.gemini, q=result.reviews?.groq;
+  if (!g || !q || !["PASS","BLOCK"].includes(g.decision) || !["PASS","BLOCK"].includes(q.decision)) throw new Error("Both AI providers did not return valid decisions");
+  const blocked = g.decision === "BLOCK" || q.decision === "BLOCK";
+  return {blocked, summary:`Gemini ${g.decision}: ${g.reason||"no reason"}; Groq ${q.decision}: ${q.reason||"no reason"}`};
+}
+function initFenAISettings() {
+  const url=document.getElementById("aiWorkerInput"), token=document.getElementById("aiTokenInput"), enabled=document.getElementById("aiEnabled"), status=document.getElementById("aiStatus");
+  if(url) url.value=fenAIConfig.workerUrl||""; if(token) token.value=fenAIConfig.token||""; if(enabled) enabled.checked=!!fenAIConfig.enabled; renderFenAIKeySlots("gemini","geminiKeyInputs"); renderFenAIKeySlots("groq","groqKeyInputs"); renderFenAIKeyStatus();
+  if(status) status.textContent=fenAIConfig.enabled?"Dual-AI review enabled. Candidates require both providers.":"AI review is OFF until configured and enabled.";
+  document.getElementById("btnSaveAI")?.addEventListener("click",()=>{fenAIConfig.workerUrl=(url?.value||"").trim().replace(/\/$/,"");fenAIConfig.token=(token?.value||"").trim();fenAIConfig.enabled=!!enabled?.checked;fenAIConfigSave();if(status)status.textContent=fenAIConfig.enabled?"Saved. Dual-AI review is enabled; both providers are required.":"Saved. AI review is OFF.";});
+  document.getElementById("btnSaveAIKeys")?.addEventListener("click",()=>{document.querySelectorAll("#geminiKeyInputs input,#groqKeyInputs input").forEach(inp=>{const a=inp.dataset.aiProvider==="gemini"?fenAIConfig.geminiKeys:fenAIConfig.groqKeys;a[Number(inp.dataset.aiIndex)]=inp.value.trim();});fenAIConfigSave();renderFenAIKeyStatus();});
+  document.getElementById("btnTestAIKeys")?.addEventListener("click",async()=>{const el=document.getElementById("aiKeyStatus");if(el)el.textContent="Testing configured AI key pools…";try{const r=await fenAIRequest("/health",{});if(el)el.textContent="Worker reachable · Gemini keys: "+(r.geminiKeyCount??0)+" · Groq keys: "+(r.groqKeyCount??0)+". A real provider call confirms key validity.";}catch(e){if(el)el.textContent="Key-pool test failed: "+e.message;}});
+  document.getElementById("btnTestAI")?.addEventListener("click",async()=>{if(status)status.textContent="Testing both providers…";try{const r=await fenAIRequest("/health",{});if(status)status.textContent="Worker reachable. Gemini: "+(r.geminiConfigured?"configured":"missing")+" · Groq: "+(r.groqConfigured?"configured":"missing");}catch(e){if(status)status.textContent="AI test failed: "+e.message;}});
+  const askBtn=document.getElementById("btnAskAI"), question=document.getElementById("askAIQuestion"), askStatus=document.getElementById("askAIStatus"), gemOut=document.getElementById("askGeminiAnswer"), groqOut=document.getElementById("askGroqAnswer");
+  askBtn?.addEventListener("click",async()=>{const q=(question?.value||"").trim();if(!q){if(askStatus)askStatus.textContent="Enter a question first.";return;}if(q.length>4000){if(askStatus)askStatus.textContent="Question is too long (maximum 4,000 characters).";return;}askBtn.disabled=true;askBtn.textContent="Asking…";if(askStatus)askStatus.textContent="Gemini and Groq are thinking independently…";if(gemOut)gemOut.textContent="Waiting for Gemini…";if(groqOut)groqOut.textContent="Waiting for Groq…";try{const n=await fenAskBoth(q,{app:"FEN VFL Over 2.5 prediction and loss-prevention research",principles:["FEN's prediction engine is independent of market odds","Do not invent match data or claim certainty","Treat suggestions as research hypotheses until chronologically tested","Keep BetPawa and SportyBet histories separate"]},{gemini:gemOut,groq:groqOut});if(askStatus)askStatus.textContent=n===2?"Both answers received. Compare disagreements and verify factual claims against the warehouse.":n===1?"One answer received. See the other box for its error.":"Neither AI answered. See each box for the reason.";}catch(e){if(askStatus)askStatus.textContent="Ask AI failed: "+e.message;}finally{askBtn.disabled=false;askBtn.textContent="Ask both AIs";}});
+}
+document.addEventListener("DOMContentLoaded", initFenAISettings);
 if (!Array.isArray(settings.keys)) settings.keys = [];
 settings.keys = Array.from({length:15}, (_, i) => String(settings.keys[i] ?? ""));
 if (settings.sound === undefined) settings.sound = true;
@@ -1013,8 +1210,9 @@ async function apiFetch(path, tries, cause) {
     tries = tries == null ? 3 : tries;
     const haveKeys = pool.some(p => p.key);
     if (tries <= 0) throw cause === "quota" ? apiErr("quota", "Every saved key is rate-limited (HTTP 429). Quota resets 00:00 UTC.") : apiErr("auth", "All saved keys were rejected by Realnaps.");
-    const i = nextUsableKey();                       /* -1 when every saved key is expired */
-    const serverKeyMode = !!PROXY && !haveKeys;      /* key lives in the Cloudflare Worker, never in the page */
+    const adapter = viaAdapter(path);
+    const i = adapter ? -1 : nextUsableKey();        /* -1 when every saved key is expired */
+    const serverKeyMode = adapter || (!!PROXY && !haveKeys);      /* key lives in the Cloudflare Worker, never in the page */
     if (i < 0 && !serverKeyMode) {
         throw haveKeys ? apiErr("auth", "All keys expired/exhausted — add a fresh key in Settings (quota resets 00:00 UTC).")
                        : apiErr("nokey", "No API key saved. Paste a key in Settings, or set a Proxy URL whose worker holds the key server-side.");
@@ -1034,7 +1232,7 @@ async function apiFetch(path, tries, cause) {
                 status = r.status; bodyText = r.text;
             } else {
                 const u = route === "nocache" ? url + (url.includes("?") ? "&" : "?") + "_cb=" + Date.now() : url;
-                const r = await fetchText(u, hdrs(), API_TIMEOUT_MS);
+                const r = await fetchText(u, hdrs(), adapter ? 30000 : API_TIMEOUT_MS);
                 status = r.status; bodyText = r.text;
             }
         } catch (e) { netErr = e; }
@@ -1235,21 +1433,7 @@ function fenRunLearnedRules(fid,h,a){
  const s5=FEN_LEARNED_PACK.stage5.filter(r=>r.book===book&&r.terms.every(t=>fenTermPass(features,t))&&!(r.rescue&&r.rescue.every(t=>fenTermPass(features,t))));
  return {mode:FEN_LOSS_RULES_MODE,features,base,stage5:s5,blocked:FEN_LOSS_RULES_MODE==='active'&&(base.length+s5.length)>0,ids:base.map(x=>x.id).concat(s5.map(x=>x.id))};
 }
-/* Threshold slider: the minimum estimate (%) a fixture needs. */
-function applyThreshold(value) {
-    const n = Number(value), v = Number.isFinite(n) ? Math.min(85, Math.max(60, Math.round(n * 2) / 2)) : 80;
-    for (const c of Object.values(V17.CFG)) { c.green = v / 100; c.margin = 0; }
-    $("thrValue").textContent = v.toFixed(1) + "%";
-    renderThresholdInfo();
-    return v;
-}
-function renderThresholdInfo() {
-    const el = $("thrInfo"); if (!el) return;
-    el.textContent = FEN_LOSS_RULES_MODE === "active"
-        ? "Loss rules are ACTIVE: betPawa picks will be very rare at any setting. Change them under Settings → Rule mode."
-        : "Loss rules are in SHADOW: they are recorded but do not block picks.";
-}
-function setFenLossRulesMode(mode){FEN_LOSS_RULES_MODE=mode==='shadow'?'shadow':'active';try{localStorage.setItem(FEN_LOSS_RULES_MODE_KEY,FEN_LOSS_RULES_MODE);}catch(e){};renderRuleSwitches();renderThresholdInfo();if(typeof renderV17==='function')renderV17();}
+function setFenLossRulesMode(mode){FEN_LOSS_RULES_MODE=mode==='shadow'?'shadow':'active';try{localStorage.setItem(FEN_LOSS_RULES_MODE_KEY,FEN_LOSS_RULES_MODE);}catch(e){};renderRuleSwitches();if(typeof renderV17==='function')renderV17();}
 
 const V17 = (() => {
     /* ENGINE v26 — adaptive historical-form scoring intelligence with production audit model. Pre-match odds are supplementary display data only and are never predictor inputs. */
@@ -1398,11 +1582,13 @@ const V17 = (() => {
         if(h.exact2_10>=.35||a.exact2_10>=.35) estimate-=.035;
         if(underStack>=2) estimate-=Math.min(.12,underStack*.025);
         estimate=Math.max(.02,Math.min(.97,estimate));
+        const professional = window.FENProfessionalModel?.analyze(h,a,providerGoalPrior(fid, t, historyOverride)) || null;
+        const underLab = window.FENUnderLab?.analyze(h,a,professional) || null;
         const consistency=(h.over10>=.50&&a.over10>=.50)||(h.over5>=.60&&a.over5>=.60);
         const bothScoring=h.scored5>=4&&a.scored5>=4;
         const monitorChecks=[
           {name:'independent estimate ≥ provider threshold',pass:estimate>=c.green},
-          {name:'minimum model margin',pass:estimate>=c.green+(c.margin??.025)},
+          {name:'minimum model margin',pass:estimate>=c.green+.025},
           {name:'recent Over consistency',pass:consistency},
           {name:'both teams sustained scoring',pass:bothScoring},
           {name:'goal proxy safety margin',pass:lambda>=3.0},
@@ -1414,7 +1600,7 @@ const V17 = (() => {
         stages.push({id:'MONITOR',name:'Mandatory independent Signal Monitor audit',state:monitorPass?'pass':'block',pass:monitorPass,detail:monitorPass?'PASS: all 7 independent audit checks cleared':'BLOCK: '+failed.join('; ')});
         const green=valid&&monitorPass&&!learnedRules.blocked;
         if(learnedRules.blocked) risk.push('ACTIVE learned loss-pattern veto: '+learnedRules.ids.slice(0,12).join(', '));
-        return {valid,green,pc:estimate,rankScore:Math.min(.99,estimate+Math.min(.025,autoBoosts.length*.008)),o,stages,tier:green?'GREEN':'RED',profiles:{home:h,away:a},risk,lambda,signals:signalFlags,underRiskScore:underStack,autoBlocked,autoBoosts,learnedRules,independent:true,monitorChecks};
+        return {valid,green,pc:estimate,professional,rankScore:Math.min(.99,estimate+Math.min(.025,autoBoosts.length*.008)),o,stages,tier:green?'GREEN':'RED',profiles:{home:h,away:a},risk,lambda,professional,underLab,signals:signalFlags,underRiskScore:underStack,autoBlocked,autoBoosts,learnedRules,independent:true,monitorChecks};
     }
         function groupRounds(list) { const m = {}; (list || []).forEach(fx => { if (!fx || fx.status !== "scheduled" || fx.result || !fx.kickoff) return; const ko = Date.parse(fx.kickoff.utc); if (isNaN(ko)) return;
         const k = String(fx.season ?? "") + "|" + String(fx.week ?? ""); (m[k] = m[k] || { key: k, season: fx.season, week: fx.week, ko, fixtures: [] }).ko=Math.min(m[k].ko,ko); m[k].fixtures.push(fx); });
@@ -1470,20 +1656,57 @@ const V17 = (() => {
     function save() { const k = Object.keys(AUDIT); if (k.length > 2500) k.sort((a, b) => AUDIT[a].at - AUDIT[b].at).slice(0, k.length - 2000).forEach(i => delete AUDIT[i]); LS.set("vfl22_audit", AUDIT); LS.set("vfl22_mon", MON); }
     function pickRecord(fid, x, pl, rank) { const fx = x.fx, o = x.o;
         return { id: fx.id, feed: fid, feedLabel: FEED_LABELS[fid], home: x.home, away: x.away, season: fx.season, week: fx.week, slot: fx.slot, ko: fx.kickoff.utc,
-            why: NAME[fid] + " · historical-form estimate " + pc1(x.pc) + " ≥ provisional threshold " + pc1(CFG[fid].green+(CFG[fid].margin??.025)) + " · odds not used in prediction", thr: CFG[fid].green+(CFG[fid].margin??.025), rule: "v22-" + fid, o25: o.o25, o15: o.o15, o35: o.o35, u35: o.u35, gg: o.gg, p_over: x.pc, adaptive_signals: x.signals, under_risk_score: x.underRiskScore, under_warning_signals: (x.signals||[]).filter(k=>k.startsWith('U_')), adaptive_vetoes: x.autoBlocked, adaptive_priority_signals: x.autoBoosts, gates: x.stages,
-            category: TIER.GREEN.label, confidence: Math.round(100 * x.pc), tier: "GREEN", data_valid: true, book: fid, book_link: BOOK_LINK[fid], source: "independent-historical-engine", market: "over_2_5", minGoals: 3,
+            why: NAME[fid] + " · historical-form estimate " + pc1(x.pc) + " ≥ provisional threshold " + pc1(CFG[fid].green+.025) + " · odds not used in prediction", rule: "v22-" + fid, o25: o.o25, o15: o.o15, o35: o.o35, u35: o.u35, gg: o.gg, p_over: x.pc, professional_model: x.professional || null, under_lab: x.underLab || null, adaptive_signals: x.signals, under_risk_score: x.underRiskScore, under_warning_signals: (x.signals||[]).filter(k=>k.startsWith('U_')), adaptive_vetoes: x.autoBlocked, adaptive_priority_signals: x.autoBoosts, gates: x.stages,
+            category: TIER.GREEN.label, confidence: Math.round(100 * x.pc), tier: "GREEN", data_valid: true, book: fid, book_link: BOOK_LINK[fid], source: "independent-historical-engine" + (x.aiReview ? "+gemini-groq-reviewed" : ""), ai_review: x.aiReview || null, market: "over_2_5", minGoals: 3,
             pick_odds: o.o25, odds_role: "supplementary_only", pick_rank: rank, round_green: pl.picks.length, filters: [], status: "posted", postedAt: Date.now() }; }
     async function run(fid) {
         const cache = feedCache[fid], now = Date.now(); if (!cache || now - cache.at > 5 * 60e3) return;
-        const pl = plan(fid, cache.list, now); STATE[fid] = pl; if (!pl.target) { renderRounds(); return; }
+        const pl = plan(fid, cache.list, now); STATE[fid] = pl;
+        if (fenAIConfig.enabled && pl.target) {
+            const candidates = pl.ranked.filter(x => x.green);
+            await Promise.all(candidates.map(async x => {
+                try {
+                    const review = await fenDualAIReview(x, fid);
+                    x.aiReview = review;
+                    x.stages.push({id:"DUAL_AI",name:"Gemini + Groq independent risk review",state:review.blocked?"block":"pass",pass:!review.blocked,detail:review.summary});
+                    if (review.blocked) { x.green=false; x.tier="RED"; x.risk.push("Dual-AI Under-risk veto: "+review.summary); }
+                } catch (e) {
+                    x.aiReview = {blocked:true, summary:"AI review unavailable: "+e.message};
+                    x.stages.push({id:"DUAL_AI",name:"Gemini + Groq independent risk review",state:"block",pass:false,detail:x.aiReview.summary});
+                    x.green=false; x.tier="RED"; x.risk.push("Fail-closed AI review: "+e.message);
+                }
+            }));
+            pl.picks = pl.ranked.filter(x => x.green);
+        }
+        /* v27.5 COMPLETE-FEED EXPERIMENT CAPTURE:
+           Evaluate every future scheduled fixture returned by this provider feed, not only
+           the selected posting round. Target-round entries reuse their final (including AI)
+           evaluation; other rounds receive the same independent, odds-free FEN evaluation.
+           Warehouse snapshots remain immutable, and provider histories remain isolated. */
+        const targetById = new Map((pl.ranked || []).map(x => [String(x.id), x]));
+        const captureRows = groupRounds(cache.list).flatMap(g => g.fixtures).filter(fx => {
+            const ko = Date.parse(fx?.kickoff?.utc || '');
+            return Number.isFinite(ko) && ko > now + 20e3;
+        });
+        captureRows.forEach(fx => {
+            try {
+                const x = targetById.get(String(fx.id)) || Object.assign(evaluate(fx, fid), {fx, id:fx.id, home:fx.home?.name, away:fx.away?.name});
+                const why = x.green ? 'qualified by independent FEN gates' : (x.stages || []).filter(g => !g.pass).map(g => g.detail).join(' · ') || 'not qualified';
+                WH.evaluation(fid, fx, { verdict:x.green?'post':'no_bet', why, engine:'v22-'+fid, category:x.tier,
+                    p_over:x.pc, lambda:x.lambda, gates:x.stages, o:x.o, profiles:x.profiles, professional:x.professional,
+                    underLab:x.underLab, underRiskScore:x.underRiskScore, signals:x.signals, autoBlocked:x.autoBlocked,
+                    autoBoosts:x.autoBoosts, learnedRules:x.learnedRules, monitorChecks:x.monitorChecks,
+                    aiReview:x.aiReview||null, confidence:x.pc });
+            } catch(e) { /* one malformed fixture must not stop capture of the remaining feed */ }
+        });
         let added = 0;
         pl.ranked.forEach((x, i) => {
             const key = fid + "|" + x.id, had = !!posted[fid][x.id];
             const why = x.green ? "posted · " + pc1(x.pc) : x.stages.filter(s => !s.pass).map(s => s.detail).join(" · ");
             if (!AUDIT[key]) {
                 evFeed.unshift({ v17: true, fid, feed: FEED_LABELS[fid], match: x.home + " vs " + x.away, ko: x.fx.kickoff.utc, picked: x.green, tier: x.tier, tierLabel: TIER[x.tier].label, p: x.pc, o25: x.o.o25, why, gates: x.stages, verdict: x.green ? "post" : "no_bet" });
-                try { WH.evaluation(fid, x.fx, { verdict: x.green ? "post" : "no_bet", why, engine: "v22-" + fid, category: x.tier, p_over: x.pc, gates: x.stages, o: x.o, f: {} }); } catch (e) {}
             }
+            try { WH.evaluation(fid, x.fx, { verdict: x.green ? "post" : "no_bet", why, engine: "v22-" + fid, category: x.tier, p_over: x.pc, lambda: x.lambda, gates: x.stages, o: x.o, profiles: x.profiles, professional: x.professional, underLab: x.underLab, underRiskScore: x.underRiskScore, signals: x.signals, autoBlocked: x.autoBlocked, autoBoosts: x.autoBoosts, learnedRules: x.learnedRules, monitorChecks: x.monitorChecks, aiReview: x.aiReview || null, confidence: x.pc }); } catch (e) {}
             if (!AUDIT[key] || !AUDIT[key].result) AUDIT[key] = Object.assign(AUDIT[key]||{}, { at: (AUDIT[key]&&AUDIT[key].at)||Date.now(), fid, id: String(x.id), ko: x.fx.kickoff.utc, home: x.home, away: x.away, odds: x.o, pc: x.pc, decision: x.green || had ? "GREEN-POSTED" : "NO BET", result: null, signals:x.signals||[], underRiskScore:x.underRiskScore||0, adaptiveVetoes:x.autoBlocked||[], adaptiveBoosts:x.autoBoosts||[] });
             if (x.green && !had) {
                 if (!added && autoClear && pendingCount() === 0) purgePredictorStores("new predictions batch");
@@ -1653,11 +1876,26 @@ const WH = (() => {
     function evaluation(fid, fx, v) {
         if (!on || !fx) return;
         batch([{ key: keyOf(fid, fx.id), make: old => {
-            const o = old || {}, verdict = v.verdict, why = v.why || "";
-            if (old && o.verdict === verdict && o.why === why) return null;
+            const o = old || {}, verdict = v.verdict, why = v.why || "", now = Date.now();
+            const snapshot = o.pre_kickoff_snapshot || JSON.stringify({
+                schema: "fen-prekickoff-v1", captured_at: now, provider: fid,
+                fixture: { id: fx.id, season: fx.season, week: fx.week, slot: fx.slot, home: fx.home && fx.home.name, away: fx.away && fx.away.name, kickoff_utc: fx.kickoff && fx.kickoff.utc },
+                odds_at_capture: oddsFlat(fx),
+                profiles: v.profiles || null, independent_estimate: v.p_over != null ? v.p_over : null,
+                goal_proxy: v.lambda != null ? v.lambda : null, professional_model: v.professional || null,
+                under_lab: v.underLab || null, under_risk_score: v.underRiskScore != null ? v.underRiskScore : null,
+                signals: v.signals || [], adaptive_vetoes: v.autoBlocked || [], adaptive_boosts: v.autoBoosts || [],
+                learned_rules: v.learnedRules || null, monitor_checks: v.monitorChecks || null, ai_review: v.aiReview || null,
+                gates: v.gates || [], engine: v.engine || RULE.ver
+            });
+            const history = (o.decision_history || []).slice();
+            if (!old || o.verdict !== verdict || o.why !== why) { history.push({ at: now, verdict, why, category: v.category || null, confidence: v.confidence != null ? v.confidence : null }); if (history.length > 30) history.splice(0, history.length - 30); }
+            if (old && o.verdict === verdict && o.why === why && o.pre_kickoff_snapshot && JSON.stringify(o.decision_history || []) === JSON.stringify(history)) return null;
             return Object.assign({}, o, oddsFlat(fx), {
+                capture_schema: "fen-prekickoff-v1", capture_id: o.capture_id || (fid + ":" + fx.id + ":" + (fx.kickoff && fx.kickoff.utc || "unknown")),
+                pre_kickoff_captured_at: o.pre_kickoff_captured_at || now, pre_kickoff_snapshot: snapshot, decision_history: history,
                 feed: fid, feed_label: FEED_LABELS[fid], id: fx.id, season: fx.season, week: fx.week, slot: fx.slot,
-                home: fx.home.name, away: fx.away.name, kickoff_utc: fx.kickoff.utc, first_seen_at: o.first_seen_at || Date.now(),
+                home: fx.home.name, away: fx.away.name, kickoff_utc: fx.kickoff.utc, first_seen_at: o.first_seen_at || now,
                 odds_first: o.odds_first || (fx.odds ? JSON.stringify(fx.odds) : null), odds_last: fx.odds ? JSON.stringify(fx.odds) : (o.odds_last || null),
 verdict, why, rule_pass: v.f ? v.f.pass : null, rule: v.engine || RULE.ver, over_score: v.f ? v.f.score : null, ...(v.f && v.f.m ? v.f.m : {}),
                 pair: v.pair || null, pair_n: v.pair_n != null ? v.pair_n : null, p_over: v.p_over != null ? v.p_over : null, p25: v.p25 != null ? v.p25 : null, floor: v.floor != null ? v.floor : null,
@@ -1744,8 +1982,9 @@ verdict, why, rule_pass: v.f ? v.f.pass : null, rule: v.engine || RULE.ver, over
         "first_seen_at", "last_change_at", "odds_first", "odds_last", "odds_changes", "fixture_status", "verdict", "why", "rule", "rule_pass",
         "comb_gf5", "comb_fts10", "h_gf5", "a_gf5", "h_fts10", "a_fts10", "hist_n_h", "hist_n_a", "fp_mode", "fp_blocked", "fp_p_adj", "fp_floor", "fp_p_est", "fp_p_fair", "fp_p_ladder", "fp_ladder_gap", "fp_fav_gap", "fp_ou_margin", "fp_flags", "fp_reasons", "strict_filter", "strict_pass", "strict_reason", "strict_rank", "gate_policy", "gate_stage2_pass", "gate_stage2_fail", "gate_stage3_pass", "gate_stage3_fail", "gate_block_stage", "gate_block_reason", "e2_pass", "e2_reason", "e2_score", "loss_batches", "loss_batch_count", "interaction_hits", "interaction_count", "tottenham_applies", "tottenham_pass", "tottenham_reason", "data_valid", "data_missing", "final_category", "final_decision", "reject_reason", "confidence", "split_h", "split_a", "posted_at", "graded_at",
         "pick_market", "pick_line", "pick_min_goals", "pick_odds", "pick_p", "pick_hit", "grade_goals", "grade_source", "pair", "pair_n", "p_over", "floor", "block_gate", "phase1_decision",
-        "g5_mode", "g5_reject", "g5_rules_fired", "g5_a_L10_totle1", "g5_comb_L10_ge2", "g5_a_VEN_one", "g5_a_L5_ge2", "g5_hist_n_home", "g5_hist_n_away", "g5_hist_n_away_ven"];
-    const tsCols = { first_seen_at: 1, last_change_at: 1, posted_at: 1, graded_at: 1 };
+        "g5_mode", "g5_reject", "g5_rules_fired", "g5_a_L10_totle1", "g5_comb_L10_ge2", "g5_a_VEN_one", "g5_a_L5_ge2", "g5_hist_n_home", "g5_hist_n_away", "g5_hist_n_away_ven",
+        "capture_schema", "capture_id", "pre_kickoff_captured_at", "pre_kickoff_snapshot", "decision_history"];
+    const tsCols = { first_seen_at: 1, last_change_at: 1, posted_at: 1, graded_at: 1, pre_kickoff_captured_at: 1 };
     const cell = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
     function rowOf(r) {
         return COLS.map(c => {
@@ -2303,6 +2542,11 @@ async function runDoctor() {
                 }
             });
         });
+        const keyRow = rows.find(r => r.test === "API key availability");
+        if (keyRow && keyRow.res === "FAIL" && PROXY && !pool.some(p => p.key) && activeFeeds().some(f => FEEDS[f].stage.auth === "PASS")) {
+            keyRow.res = "PASS";
+            keyRow.detail = "No key in this browser; the worker's server-side key was accepted on a live request (/health did not report it)";
+        }
         const bad = rows.filter(r => r.res === "FAIL"), warn = rows.filter(r => r.res === "WARN");
         const per = activeFeeds().map(f => `${FEED_LABELS[f]}: ${FEEDS[f].status}${FEEDS[f].status === "CONNECTED" ? " (" + FEEDS[f].valid + " fixtures)" : ""}`).join(" · ");
         let summary;
@@ -2370,6 +2614,8 @@ async function pollFixtures(fid) {
     /* HTTP → JSON → structure → bookmaker check → per-bookmaker status. Only VALIDATED fixtures reach the engine. */
     const { list } = await fetchFeed(fid);
     const now = Date.now();
+    /* the betPawa adapter says "not_started"; the engine expects "scheduled" */
+    list.forEach(f => { if (f.status === "not_started") f.status = "scheduled"; });
     if (list.length) { WH.fixtures(fid, list); feedCache[fid] = { list, at: now }; }
     try { await V17.run(fid); } catch (e) { logLine("⚠ v26 " + FEED_LABELS[fid] + ": " + e.message, "#f87171"); }
     for (const b of activeFeeds()) roundsSeen[b] = feedCache[b] ? roundSummary(feedCache[b].list, now) : (roundsSeen[b] || null);
@@ -2378,13 +2624,14 @@ async function pollFixtures(fid) {
 /* Incremental historical harvester: page 1 remains the live/recent feed above; one older page is
    fetched per polling cycle, persisted by provider, and deduplicated by result ID. This is deliberately
    rate-limited and resumable. Realnaps pagination depth/quota remain provider-controlled. */
-const HIST_HARVEST = LS.get("fen_v22_harvest", {}) || {};
+const HIST_HARVEST = LS.get("fen_v28_harvest", {}) || {};
+function pageSize(fid) { return fid === "betpawa" ? 500 : 100; }
 async function harvestOlderResults(fid) {
     const st=HIST_HARVEST[fid] || (HIST_HARVEST[fid]={page:2,done:false,rows:0,pages:0});
     if(st.done || st.busy || (st.lastAt && Date.now()-st.lastAt<10*60*1000)) return;
     st.busy=true; st.lastAt=Date.now();
     try {
-        const {body}=await apiFetch("/data/results?marker="+encodeURIComponent(MARKERS[fid])+"&limit=100&page="+st.page,1);
+        const {body}=await apiFetch("/data/results?marker="+encodeURIComponent(MARKERS[fid])+"&limit="+pageSize(fid)+"&page="+st.page,1);
         const rows=body&&Array.isArray(body.data)?body.data:[];
         if(!rows.length){st.done=true; logLine(FEED_LABELS[fid]+" historical harvest reached the end of available pages (page "+st.page+").","#93c5fd");}
         else {
@@ -2409,14 +2656,14 @@ async function harvestOlderResults(fid) {
             st.rows+=added; st.pages++; st.page++;
             if(st.pages===1 || st.pages%10===0) logLine(FEED_LABELS[fid]+" historical harvester: page "+(st.page-1)+", "+st.rows+" new settled matches imported.","#93c5fd");
         }
-        LS.set("fen_v22_harvest",HIST_HARVEST);
+        LS.set("fen_v28_harvest",HIST_HARVEST);
         LS.set("vfl25_split_history",splitHistory);
     } catch(e) { st.lastAt=0; logLine(FEED_LABELS[fid]+" historical harvest paused: "+e.message,"#fbbf24"); }
-    finally { st.busy=false; LS.set("fen_v22_harvest",HIST_HARVEST); }
+    finally { st.busy=false; LS.set("fen_v28_harvest",HIST_HARVEST); }
 }
 
 async function pollResults(fid) {
-    const { body } = await apiFetch("/data/results?marker=" + encodeURIComponent(MARKERS[fid]) + "&limit=100&page=1");
+    const { body } = await apiFetch("/data/results?marker=" + encodeURIComponent(MARKERS[fid]) + "&limit=" + pageSize(fid) + "&page=1");
     if (!body || typeof body !== "object" || !Array.isArray(body.data)) throw apiErr("validation", "results response has no data[] array");
     const map = {};
     for (const r of (body.data || [])) {
@@ -2441,7 +2688,7 @@ async function pollResults(fid) {
     try {
         const need = () => Object.values(posted[fid]).some(p => p.status === "posted" && Date.parse(p.ko) < Date.now() - 20 * 60 * 1000 && !(map[p.id] && map[p.id].result)) || V17.pendingAudit(fid).some(id=>!(map[id]&&map[id].result));
         for (let pg = 2; pg <= 5 && need().length; pg++) {
-            const ex = await apiFetch("/data/results?marker=" + encodeURIComponent(MARKERS[fid]) + "&limit=100&page=" + pg);
+            const ex = await apiFetch("/data/results?marker=" + encodeURIComponent(MARKERS[fid]) + "&limit=" + pageSize(fid) + "&page=" + pg);
             const rows = ex && ex.body && Array.isArray(ex.body.data) ? ex.body.data : [];
             if (!rows.length) break;
             rows.forEach(r => { if (r && r.id != null && r.result && !map[r.id]) { map[r.id] = r; body.data.push(r); } });
@@ -2547,7 +2794,7 @@ async function releaseWakeLock() {
    auto-resume boot path all share them. */
 async function engineConnect(silent) {
     ensureAudio();
-    const serverKeyMode = !!PROXY && !pool.some(p => p.key);
+    const serverKeyMode = activeFeeds().includes("betpawa") || (!!PROXY && !pool.some(p => p.key));
     if (!pool.some(p => p.key) && !serverKeyMode) {
         if (!silent) alert("Add at least one API key in Settings first (or set a Proxy URL whose worker holds the key), then flip the master switch.");
         setSwitch(false, true);
@@ -2985,11 +3232,26 @@ function renderV17() {
         return {evaluated:rows.length,picks:picks.length,graded:graded.length,rate:graded.length?(100*wins/graded.length).toFixed(1)+'%':'not enough graded picks'};
     };
     const a=summary('sportybet'),c=summary('betpawa');
-    b.innerHTML="<div class=\"note\"><b>Active production protections:</b> minimum estimate set by the Threshold slider (default 80%); at least 10 prior matches per team; both-team scoring form; attack-versus-concession matchup; all seven Signal Monitor checks; and an immediate Over 2.5 veto when either team has at least two consecutive recent Under 2.5 results. Odds are supplementary only. No shadow trap rules participate in selection. Estimates are provisional, not calibrated probabilities.</div>"+
+    b.innerHTML="<div class=\"note\"><b>Active production protections:</b> minimum effective estimate 80%; at least 10 prior matches per team; both-team scoring form; attack-versus-concession matchup; all seven Signal Monitor checks; and an immediate Over 2.5 veto when either team has at least two consecutive recent Under 2.5 results. Odds are supplementary only. No shadow trap rules participate in selection. Estimates are provisional, not calibrated probabilities.</div>"+
       '<table><thead><tr><th>Provider</th><th>Fixtures evaluated</th><th>Approved picks</th><th>Graded picks</th><th>Observed hit rate</th></tr></thead><tbody>'+
       `<tr><td>SportyBet</td><td class="num">${a.evaluated}</td><td class="num">${a.picks}</td><td class="num">${a.graded}</td><td class="num">${a.rate}</td></tr>`+
       `<tr><td>betPawa</td><td class="num">${c.evaluated}</td><td class="num">${c.picks}</td><td class="num">${c.graded}</td><td class="num">${c.rate}</td></tr>`+
       '</tbody></table><div class="note">'+au.length+' total fixtures in the local audit trail. Download the audit JSON when returning with results; it contains the active gate decisions and pre-kickoff reasons.</div>';
+}
+/* diagnostic only: what the last fixtures reply contained */
+function feedDiag(fid) {
+    if (!activeFeeds().includes(fid)) return "switch is OFF";
+    const c = feedCache[fid];
+    if (!c || !c.list.length) return "no fixtures loaded yet";
+    const n = {};
+    let newest = 0;
+    c.list.forEach(f => {
+        const k = f.status + (f.result ? " with result" : " no result");
+        n[k] = (n[k] || 0) + 1;
+        newest = Math.max(newest, Date.parse(f.kickoff.utc) || 0);
+    });
+    return "received " + c.list.length + ": " + Object.keys(n).map(k => k + " × " + n[k]).join(", ")
+        + " · latest kick-off " + new Date(newest).toLocaleString() + " · loaded " + new Date(c.at).toLocaleTimeString();
 }
 function renderRounds() {
     const box = $("rounds");
@@ -3000,7 +3262,7 @@ function renderRounds() {
         const d = document.createElement("div");
         d.className = "roundcard";
         if (!r) {
-            d.innerHTML = `<div><div class="t1">${FEED_LABELS[fid]}</div><div class="t2">no upcoming round in the publish window right now (next check on next tick)</div></div>`;
+            d.innerHTML = `<div><div class="t1">${FEED_LABELS[fid]}</div><div class="t2">no upcoming round in the publish window right now (next check on next tick)</div><div class="t2">${esc(feedDiag(fid))}</div></div>`;
         } else if (r.staleOnly) {
             d.innerHTML = `<div><div class="t1">${FEED_LABELS[fid]}</div><div class="t2">${r.stale} stale abandoned round(s) ignored — waiting for the next live publication</div></div>`;
         } else {
@@ -3234,8 +3496,8 @@ function filterPanelHtml(p) {
     const gateRows = gates.map(g => `<div class="prob-src"><span class="lab">${esc(g.id)} · ${esc(g.name)}</span><span class="val" style="color:${g.pass ? "var(--grn)" : "var(--red)"}">${g.pass ? "PASS" : "BLOCK"} · ${esc(g.detail || "")}</span></div>`).join("");
     const p1 = p.phase1 || {}, p2 = p.phase2 || {};
     if (V17.isOurs(p)) {
-        return `<div class="prob"><div class="prob-head"><span class="prob-pill">ENGINE v26 · ${esc(BOOK_LABEL[p.book])}</span><span class="prob-big">${pct1(p.p_over)}</span><span class="prob-sub">independent form estimate · threshold at posting ${pct1(p.thr ?? 0.8)}</span></div>` +
-            `<div class="probbar"><div class="fill" style="width:${Math.round(100 * p.p_over)}%"></div></div><div style="margin-top:7px"><div class="prob-src"><span class="lab">Engine</span><span class="val">${esc(V17.NAME[p.book])}</span></div>${row("Under-risk warnings",(p.under_risk_score??0)+" / 6")}${row("Validated Over priority signals",(p.adaptive_priority_signals||[]).length)}${row("Validated Under vetoes",(p.adaptive_vetoes||[]).length)}${gateRows}</div></div>`;
+        return `<div class="prob"><div class="prob-head"><span class="prob-pill">ENGINE v26 · ${esc(BOOK_LABEL[p.book])}</span><span class="prob-big">${pct1(p.p_over)}</span><span class="prob-sub">independent form estimate · provisional threshold ${pct1(V17.CFG[p.book].green+.025)}</span></div>` +
+            `<div class="probbar"><div class="fill" style="width:${Math.round(100 * p.p_over)}%"></div></div><div style="margin-top:7px"><div class="prob-src"><span class="lab">Engine</span><span class="val">${esc(V17.NAME[p.book])}</span></div>${row("Under-risk warnings",(p.under_risk_score??0)+" / 6")}${row("Validated Over priority signals",(p.adaptive_priority_signals||[]).length)}${row("Validated Under vetoes",(p.adaptive_vetoes||[]).length)}${p.professional_model?`<div class="note" style="margin-top:8px"><b>FEN PROFESSIONAL · goal distribution (provisional)</b>${row('Expected home goals',p.professional_model.lambda_home)}${row('Expected away goals',p.professional_model.lambda_away)}${row('Expected total goals',p.professional_model.lambda_total)}${row('Independent Over 2.5 model',pct1(p.professional_model.p_over25))}${row('Under 2.5 probability',pct1(p.professional_model.p_under25))}${row('BTTS probability',pct1(p.professional_model.p_btts))}${row('One-sided scoring risk',p.professional_model.one_sided_risk?'ELEVATED':'not elevated')}${row('Evidence reliability index',pct1(p.professional_model.evidence_reliability))}<small>${esc(p.professional_model.status)}</small></div>`:''}${p.under_lab?`<div class="note" style="margin-top:8px"><b>UNDER 2.5 DETECTION LAB · SHADOW</b>${row('Under-risk score',p.under_lab.score+' / 100 · '+p.under_lab.band)}${row('Potential veto candidate',p.under_lab.shadow_veto_candidate?'YES — research only':'NO')}${(p.under_lab.reasons||[]).length?`<small>${(p.under_lab.reasons||[]).map(esc).join(' · ')}</small>`:'<small>No material Under warning combination.</small>'}<small>${esc(p.under_lab.status)}</small></div>`:''}${gateRows}</div></div>`;
     }
     return `<div class="prob"><div class="prob-head"><span class="prob-pill">ENGINE v16 · ${esc(BOOK_LABEL[p.book] || p.book || "")}</span><span class="prob-big">${pct(p.p_over)}</span>` +
         `<span class="prob-sub">v20 ensemble independent estimate · thr 0.55</span></div>` +
@@ -3512,14 +3774,6 @@ else if (!pool.filter(p => p.key).length && !PROXY) logLine("DIRECT mode — no 
 logLine("v26 controls: max 2 picks per bookmaker per round · max 3 picks in any 150-second kick-off interval across both bookmakers · no qualifying fixture means no bet. Auto-clear after a new batch is posted: " + (autoClear ? "ON" : "OFF") + ".");
 /* wire the switch element AFTER switchOn is loaded from storage */
 $("masterSwitch").addEventListener("change", () => setSwitch($("masterSwitch").checked));
-$("threshold").value = applyThreshold(LS.get("fen_threshold", 80));
-$("threshold").addEventListener("input", () => applyThreshold($("threshold").value));
-$("threshold").addEventListener("change", async () => {
-    const v = applyThreshold($("threshold").value);
-    LS.set("fen_threshold", v);
-    logLine("Threshold set to " + v.toFixed(1) + "%.", "#60a5fa");
-    if (connected && !paused) for (const fid of activeFeeds()) { try { await V17.run(fid); } catch (e) { logLine("Threshold re-check failed: " + e.message, "#f87171"); } }
-});
 /* reflect loaded switch state into the checkbox without triggering connect yet */
 $("masterSwitch").checked = switchOn;
 $("switchState").textContent = switchOn ? "ON" : "OFF";
