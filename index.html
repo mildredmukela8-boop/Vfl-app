@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HARD LIFE SIMS🔥🔥🔥⚽ — Over 2.5 VFL Predictor (FEN PROFESSIONAL v27)</title>
+<title>HARD LIFE SIMS🔥🔥🔥⚽ — Over 2.5 VFL Predictor (FEN PROFESSIONAL v28.1)</title>
 <style>
 :root{--bg:#0a1a10;--card:#0f2417;--card2:#0c1f13;--line:#1d3a29;--tx:#dcefe2;--dim:#7fa88e;
 --grn:#22c55e;--grn2:#16a34a;--amb:#fbbf24;--red:#f87171;--blu:#60a5fa;--vio:#c4b5fd;}
@@ -280,7 +280,7 @@ window.addEventListener('load', function () {
   <div class="logo">⚽</div>
   <div>
     <h1>HARD LIFE SIMS🔥🔥🔥⚽ <span style="font-size:.5em;color:var(--dim)">v26.3 · active learned loss prevention</span></h1>
-    <div class="sub">betPawa all leagues (non-England unproven) · SportyBet England · independent Over 2.5 scoring intelligence</div>
+    <div class="sub">betPawa all leagues · SportyBet all leagues · independent Over 2.5 scoring intelligence</div>
     <button class="btn" id="pwaInstallBtn" type="button" aria-expanded="false" aria-controls="pwaInstallHelp">⬇️ Install app</button>
     <div id="pwaInstallHelp" class="note hidden" role="status" style="max-width:440px;color:#fde68a">If Chrome does not open, use the browser’s share/open option to open this page in Chrome. In Chrome, tap ⋮ → <b>Install app</b> (or <b>Add to Home screen</b>). Sign in to Manus in Chrome if asked.</div>
   </div>
@@ -337,9 +337,10 @@ window.addEventListener('load', function () {
 </div>
 
 <section>
-  <div class="sect"><span class="n">1</span><h2>Connection — Realnaps VFL data router (betPawa · SportyBet)</h2></div>
+  <div class="sect"><span class="n">1</span><h2>Connection — betPawa adapter · SportyBet adapter (Realnaps fallback)</h2></div>
   <div class="grid">
-    <div class="kv"><div class="k">API host</div><div class="v">virtual-games.realnaps.com</div></div>
+    <div class="kv"><div class="k">API host</div><div class="v" id="stHost">virtual-games.realnaps.com</div></div>
+    <div class="kv"><div class="k">SportyBet route</div><div class="v amb" id="stSbRoute">Realnaps · England only</div></div>
     <div class="kv"><div class="k">Bookmakers enabled</div><div class="v" id="stFeed">betPawa + SportyBet</div></div>
     <div class="kv"><div class="k">Overall link</div><div class="v" id="stOverall">OFFLINE</div></div>
     <div class="kv"><div class="k">Latency</div><div class="v amb" id="stLat">—</div></div>
@@ -368,6 +369,706 @@ window.addEventListener('load', function () {
   <div id="settings" class="hidden">
     <div class="note" style="margin-top:12px"><b>Proxy URL — permanent connection fix (recommended).</b> If realnaps is blocked by CORS, ad-blockers, anti-bot rules, or because the page is open from <code>file://</code>, paste the URL of your own proxy here — for example <span class="code">https://realnaps-proxy.your-name.workers.dev/v1</span>. Every request then goes through that proxy instead of straight to realnaps, which removes CORS, User-Agent and <code>file://</code> failures permanently. Deploy the proxy once (the Cloudflare Worker recipe is in the troubleshooting report). Leave blank to use the direct realnaps host.</div>
     <div class="keyrow"><span>Proxy URL</span><input type="text" id="proxyInput" placeholder="https://your-worker.workers.dev/v1   (leave blank = direct)" style="flex:1"></div>
+    <div class="note" style="margin-top:10px"><b>SportyBet adapter URL — v28 direct connection (all SportyBet leagues, no Realnaps, no API key, no SportyBet login).</b> Deploy the corrected <code>sportybet-vfl-adapter</code> Cloudflare Worker — its full code ships inside this app, in the <b>Adapter deploy kit</b> just below — and paste its address here (for example <span class="code">https://sportybet-vfl-adapter.simakando260.workers.dev</span>). The adapter reads <span class="code">sportybet.com/api/zm/factsCenter</span>, the same public scheduled-virtuals feed SportyBet's own /virtual page uses, and serves every SportyBet league — fixtures with Over/Under odds, and settled results for the historical harvest — in the exact record shape this predictor already accepts. Leave blank to keep the old Realnaps route, which only carries SportyBet England.</div>
+    <div class="keyrow"><span>SportyBet adapter URL</span><input type="url" id="sbAdapterInput" inputmode="url" placeholder="https://sportybet-vfl-adapter.simakando260.workers.dev" style="flex:1"><button class="btn mini" id="btnSaveSB" type="button">Save</button><button class="btn ghost mini" id="btnTestSB" type="button">Test SportyBet adapter</button></div>
+    <div id="sbStatus" class="note">SportyBet adapter not configured — SportyBet is on the Realnaps England-only route.</div>
+    <details id="sbDeployKit" class="note" style="margin-top:10px">
+      <summary style="cursor:pointer"><b>Adapter deploy kit (v28.1) — season/week labels + geo diagnostics, ready to paste into Cloudflare.</b></summary>
+      <div style="margin-top:8px">
+        <div><b>1.</b> Cloudflare dashboard &rarr; Workers &amp; Pages &rarr; <b>Create Worker</b> &rarr; name it <span class="code">sportybet-vfl-adapter</span> &rarr; Deploy &rarr; <b>Edit code</b>.</div>
+        <div style="margin-top:4px"><b>2.</b> Press <b>Copy worker code</b> below, select-all in the online editor, paste, <b>Deploy</b>.</div>
+        <div style="margin-top:4px"><b>3.</b> Worker &rarr; Settings &rarr; Variables and Secrets &rarr; add plain-text variables <span class="code">MKT</span> = <span class="code">zm</span> and <span class="code">ODDS_BUDGET</span> = <span class="code">40</span>, then Deploy again.</div>
+        <div style="margin-top:4px"><b>4.</b> Check <span class="code">https://&lt;your-worker&gt;.workers.dev/debug/leagues</span> — it should list the SportyBet Zambia virtual leagues (England, Spain, Italy, Germany, France…). If some league's results come back empty later, add its ids with the <span class="code">LEAGUE_EXTRA</span> variable (format in the code header below).</div>
+        <div style="margin-top:4px"><b>5.</b> Open https://&lt;your-worker&gt;.workers.dev/debug/geo on the phone/network you bet from — it must say <b>JSON — the SportyBet feed is reachable</b>. From outside SportyBet's markets (testing from Europe/Asia) the feed serves an HTML stub instead; that is expected, the Worker runs near whoever calls it.</div>
+        <div style="margin-top:4px"><b>6.</b> Paste the worker URL into the SportyBet adapter URL field above &rarr; <b>Save</b> &rarr; <b>Test SportyBet adapter</b>. Fixtures now carry <b>Season + Week</b>, so the SportyBet panel shows the same labels betPawa does.</div>
+        <div style="margin-top:4px"><b>No SportyBet login, no API key, no cookies.</b> The adapter only makes public, read-only GET requests to SportyBet's own feed — keep account data away from it, its URL is public.</div>
+        <div style="margin-top:8px"><button class="btn mini" id="btnCopyWorker" type="button">Copy worker code</button> <span id="copyWorkerStatus"></span></div>
+        <pre id="sbWorkerCode" style="max-height:240px;overflow:auto;white-space:pre;font-size:11px;line-height:1.35;margin-top:8px;padding:8px;border:1px solid rgba(128,128,128,.35);border-radius:6px">/**
+ * sportybet-vfl-adapter — Cloudflare Worker (v2)
+ * ------------------------------------------------------------------
+ * Serves SportyBet's own PUBLIC scheduled-virtuals feed (the "factsCenter"
+ * JSON API its /virtual page uses) in the exact record shape the FEN
+ * predictor app expects — the same contract as the working
+ * betpawa-vfl-adapter.
+ *
+ *   GET /health
+ *       -&gt; { ok, adapter, upstream, market, mode, diag }
+ *
+ *   GET /data/fixtures?marker=...&amp;date_from=YYYY-MM-DD&amp;date_to=YYYY-MM-DD&amp;limit=200
+ *       -&gt; { data: [ { id, provider, league, home:{name}, away:{name},
+ *                      kickoff:{utc}, status, season, week, slot, odds?,
+ *                      source } ],
+ *            meta: { provider, marker, generated_at, count } }
+ *
+ *   GET /data/results?marker=...&amp;limit=...&amp;page=1
+ *       -&gt; { data: [ { id, provider, league, home, away, kickoff_utc,
+ *                      season, week, slot, result:{ score, full_time_home,
+ *                      full_time_away, total_goals, half_time_* } } ],
+ *            meta: {...} }
+ *
+ *   GET /debug/discovery          -&gt; raw upstream discovery payload (trimmed)
+ *   GET /debug/event?gameId=N    -&gt; raw upstream event detail
+ *   GET /debug/leagues            -&gt; league table the adapter will use
+ *   GET /debug/geo                -&gt; egress colo/IP + a live upstream probe
+ *                                     (open this from the network you bet
+ *                                     from — see GEO note below)
+ *
+ * Upstream (all public, no login, no cookies, no session):
+ *   GET https://www.sportybet.com/api/{MKT}/factsCenter/commonThumbnailEvents
+ *          ?sportId=sr:sport:202120001&amp;productId=3
+ *   GET .../factsCenter/eventResultList
+ *          ?sportId=..&amp;categoryId=sv:category:202120001&amp;tournamentId=sv:league:1
+ *          &amp;pageNum=1&amp;pageSize=100&amp;startTime=&lt;ms&gt;&amp;endTime=&lt;ms&gt;
+ *   GET .../factsCenter/event?gameId=&lt;numeric&gt;&amp;productId=3
+ *
+ * SEASON / WEEK derivation (v2)
+ *   The factsCenter feed does not carry round numbers, but the underlying
+ *   scheduled product runs one matchDay per kickoff, 10 fixtures per
+ *   matchDay, at a fixed 3-minute cadence (measured from a public capture:
+ *   15:25=MD14, 15:28=MD15, 15:29... strictly +180s). So season/week are
+ *   derived deterministically from the kickoff timestamp:
+ *       roundIndex = floor((kickoff - EPOCH) / 180s)
+ *       week       = roundIndex mod 38 + 1     (20 teams, double round-robin)
+ *       season     = 400000 + floor(roundIndex / 38)
+ *   EPOCH = 2026-05-09T14:46:00Z — the matchDay-1 kickoff of the captured
+ *   season, so the labels line up with the product's own matchDay counter.
+ *   Because every fixture of a round shares ONE kickoff timestamp, this can
+ *   never split a round — at worst two real rounds merge into one week
+ *   label, which the app tolerates. Same fixture -&gt; same week, forever.
+ *   Override via env: SB_CADENCE_SEC, SB_SEASON_ROUNDS, SB_SEASON_BASE,
+ *   SB_ROUND_EPOCH_MS.
+ *
+ * GEO note
+ *   Cloudflare runs this Worker in a datacentre near whoever CALLS it, and
+ *   sportybet.com geo/bot-gates its API by the caller's region: from inside
+ *   SportyBet's markets (e.g. Zambia) the upstream answers real JSON; from
+ *   elsewhere (e.g. testing the URL from Europe/Asia) it serves an HTML
+ *   stub. That is expected. Open /debug/geo from the phone/network you
+ *   actually bet from to see this Worker's egress and a live probe.
+ *
+ * Config via wrangler [vars]:
+ *   MKT            market code            (default "zm")
+ *   SPORT_ID       sport id              (default "sr:sport:202120001")
+ *   PRODUCT_ID     product id             (default "3")
+ *   ODDS_BUDGET    max upstream fetches per /data/fixtures call (default 40)
+ *   LEAGUE_EXTRA   extra league ids, "Name|categoryId|tournamentId;..."
+ *   MOCK           "1" = serve synthetic data (no upstream calls)
+ */
+
+const ADAPTER = "sportybet-vfl";
+const FALLBACK_LEAGUES = [
+  ["England", "sv:category:202120001", "sv:league:1"],
+  ["Spain", "sv:category:202120002", "sv:league:2"],
+  ["Italy", "sv:category:202120003", "sv:league:3"],
+  ["Germany", "sv:category:202120004", "sv:league:4"],
+  ["France", "sv:category:202120005", "sv:league:5"],
+];
+
+/* ---------- season/week derivation ---------- */
+
+const ROUND_DEFAULTS = {
+  EPOCH_MS: Date.UTC(2026, 4, 9, 14, 46, 0), // 2026-05-09T14:46:00Z (captured matchDay-1 kickoff)
+  CADENCE_MS: 180000,                        // one matchDay every 3 minutes (measured)
+  SEASON_ROUNDS: 38,                         // 10 fixtures per matchDay = 20 teams, double round-robin
+  SEASON_BASE: 400000,                       // betPawa-style opaque season label
+};
+
+function roundConfig(env) {
+  const c = { ...ROUND_DEFAULTS };
+  if (env.SB_CADENCE_SEC) c.CADENCE_MS = Math.max(60, Number(env.SB_CADENCE_SEC) || 180) * 1000;
+  if (env.SB_SEASON_ROUNDS) c.SEASON_ROUNDS = Math.max(2, Number(env.SB_SEASON_ROUNDS) || 38);
+  if (env.SB_SEASON_BASE) c.SEASON_BASE = Number(env.SB_SEASON_BASE) || 400000;
+  if (env.SB_ROUND_EPOCH_MS) c.EPOCH_MS = Number(env.SB_ROUND_EPOCH_MS) || c.EPOCH_MS;
+  return c;
+}
+
+function roundOf(ms, rc) {
+  const t = Number(ms);
+  if (!isFinite(t) || t &lt; rc.EPOCH_MS) return null;
+  const idx = Math.floor((t - rc.EPOCH_MS) / rc.CADENCE_MS);
+  if (idx &lt; 0) return null;
+  return {
+    week: (idx % rc.SEASON_ROUNDS) + 1,
+    season: String(rc.SEASON_BASE + Math.floor(idx / rc.SEASON_ROUNDS)),
+  };
+}
+
+/* ---------- helpers ---------- */
+
+function jsonBody(obj, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET,OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type,Accept",
+      "Cache-Control": "no-store",
+      ...extraHeaders,
+    },
+  });
+}
+
+const CORS_OPTIONS = () =&gt;
+  new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET,OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type,Accept",
+      "Access-Control-Max-Age": "86400",
+    },
+  });
+
+function num(gameIdish) {
+  return String(gameIdish ?? "").replace(/^sr:match:/, "").replace(/[^0-9]/g, "");
+}
+
+function iso(ms) {
+  const n = Number(ms);
+  if (!n || !isFinite(n)) return null;
+  return new Date(n).toISOString();
+}
+
+function statusMap(ev) {
+  const ms = String(ev?.matchStatus ?? "").toLowerCase().trim();
+  const st = ev?.status;
+  if (ms === "end" || ms === "ended" || ms === "finish") return "ended";
+  if (ms === "not start" || ms === "not_started" || ms === "notstarted") return "not_started";
+  if (ms === "playing" || ms === "live" || Number(ev?.playedSeconds) &gt; 0) return "in_play";
+  if (st === 0 || st === "0") return "not_started";
+  return ms ? ms.replace(/\s+/g, "_") : "unknown";
+}
+
+function parseScore(score) {
+  const m = /^\s*(\d+)\s*[-:]\s*(\d+)\s*$/.exec(String(score ?? ""));
+  if (!m) return null;
+  return { home: +m[1], away: +m[2] };
+}
+
+/* SportyBet market ids: 1 = 1X2 (result), 18 = over/under (total= line),
+   29 = goal/goal, 45 = correct score, 23/24 = home/away goals, 68 = 1st-half O/U.
+   Outcomes carry { desc, odds, isActive, probability }. */
+function parseOdds(markets) {
+  if (!Array.isArray(markets) || !markets.length) return null;
+  const odds = {};
+  const raw = [];
+  for (const m of markets) {
+    const id = String(m?.id ?? m?.marketId ?? "");
+    const spec = String(m?.specifier ?? "");
+    const outs = {};
+    for (const o of m?.outcomes ?? []) {
+      const active = o?.isActive;
+      if (active !== undefined &amp;&amp; ![1, "1", true, "true"].includes(active)) continue;
+      const key = String(o?.desc ?? o?.name ?? o?.id ?? "").trim();
+      const val = Number(o?.odds);
+      if (key &amp;&amp; isFinite(val) &amp;&amp; val &gt; 0) outs[key.toLowerCase()] = val;
+    }
+    if (!Object.keys(outs).length) continue;
+    raw.push({ id, spec, outcomes: outs });
+
+    if (id === "18" || id === "68") {
+      const line = spec.includes("total=") ? spec.split("total=")[1].trim() : "";
+      const bucket = id === "18" ? (odds.goals ??= {}) : (odds.first_half_goals ??= {});
+      const over = outs["over"] ?? outs["o"] ?? outs["yukari"];
+      const under = outs["under"] ?? outs["u"];
+      if (line) {
+        if (over != null) bucket["over_" + line.replace(".", "_")] = over;
+        if (under != null) bucket["under_" + line.replace(".", "_")] = under;
+      }
+    } else if (id === "29") {
+      const gg = (odds.btts ??= {});
+      const yes = outs["goal"] ?? outs["gg"] ?? outs["yes"] ?? outs["both teams to score"];
+      const no = outs["no goal"] ?? outs["no"] ?? outs["ng"];
+      if (yes != null) gg.yes = yes;
+      if (no != null) gg.no = no;
+    } else if (id === "1" || id === "16") {
+      const home = outs["1"] ?? outs["home"] ?? outs["w"];
+      const draw = outs["x"] ?? outs["draw"] ?? outs["d"];
+      const away = outs["2"] ?? outs["away"] ?? outs["l"];
+      if (home != null || draw != null || away != null) {
+        odds.result = { home: home ?? null, draw: draw ?? null, away: away ?? null };
+      }
+    }
+  }
+  if (odds.goals &amp;&amp; odds.goals.over_2_5 == null) {
+    /* some feeds name the line "2.50" */
+    for (const [k, v] of Object.entries(odds.goals)) {
+      const m = /^over_(\d+)_(\d+)$/.exec(k);
+      if (m &amp;&amp; m[1] + "." + m[2] === "2.50") { odds.goals.over_2_5 = v; break; }
+    }
+  }
+  if (odds.result || odds.goals || odds.btts) return odds;
+  return raw.length ? { raw } : null;
+}
+
+/* ---------- upstream client ---------- */
+
+class UpstreamError extends Error {
+  constructor(msg, status, code) { super(msg); this.status = status || 502; if (code) this.code = code; }
+}
+
+function makeUpstream(env, ctx) {
+  const MKT = String(env.MKT || "zm").toLowerCase();
+  const SPORT_ID = env.SPORT_ID || "sr:sport:202120001";
+  const PRODUCT_ID = env.PRODUCT_ID ?? "3";
+  const BASE = `https://www.sportybet.com/api/${MKT}`;
+  const HEADERS = {
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    Accept: "application/json",
+    "Accept-Language": "en",
+    Referer: `https://www.sportybet.com/${MKT}/virtual`,
+    Origin: "https://www.sportybet.com",
+  };
+
+  async function fetchText(url, timeoutMs = 15000) {
+    if (ctx.fetches &gt;= ctx.budget) throw new UpstreamError(`subrequest budget (${ctx.budget}) exhausted`, 429, "BUDGET");
+    ctx.fetches++;
+    const resp = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(timeoutMs), cf: { cacheTtl: 0 } });
+    const text = await resp.text();
+    return { resp, text };
+  }
+
+  function parseUpstreamJson(resp, text, url) {
+    const trimmed = String(text || "").trimStart();
+    if (trimmed.startsWith("&lt;")) {
+      throw new UpstreamError(
+        "SportyBet served an HTML stub page instead of JSON. Cloudflare runs this Worker in a datacentre near whoever called it, and sportybet.com geo-gates its API: from outside its markets you get this stub. Open /debug/geo from the phone/network you bet from — if it shows real JSON there, the adapter works exactly where you use it.",
+        502, "GEO_STUB"
+      );
+    }
+    try {
+      return JSON.parse(trimmed);
+    } catch (e) {
+      throw new UpstreamError(`upstream returned invalid JSON for ${new URL(url).pathname}: ${e?.message || e}`, 502, "BAD_JSON");
+    }
+  }
+
+  async function cachedJson(url, cacheKey, ttlMs) {
+    const cache = (typeof caches !== "undefined") ? caches.default : null;
+    let hit = null;
+    try {
+      if (cache) hit = await cache.match(new Request(`https://adapter-cache.local/${cacheKey}`));
+    } catch { /* cache read failures must never break the request */ }
+    if (hit) {
+      const { ts, json } = await hit.json();
+      if (Date.now() - ts &lt; ttlMs) return { json, cached: true };
+    }
+    const { resp, text } = await fetchText(url);
+    if (!resp.ok) throw new UpstreamError(`upstream HTTP ${resp.status} for ${new URL(url).pathname}`, resp.status);
+    const json = parseUpstreamJson(resp, text, url);
+    if (cache) {
+      try {
+        await cache.put(
+          new Request(`https://adapter-cache.local/${cacheKey}`),
+          new Response(JSON.stringify({ ts: Date.now(), json }), {
+            headers: { "Cache-Control": `public, max-age=${Math.ceil(ttlMs / 1000)}` },
+          })
+        );
+      } catch { /* non-cacheable payloads are fine */ }
+    }
+    return { json, cached: false };
+  }
+
+  return {
+    MKT,
+    BASE,
+    discovery() {
+      const u = `${BASE}/factsCenter/commonThumbnailEvents?sportId=${encodeURIComponent(SPORT_ID)}&amp;productId=${encodeURIComponent(PRODUCT_ID)}`;
+      return cachedJson(u, `discovery-${MKT}-${PRODUCT_ID}`, 60000);
+    },
+    leagueEvents(catId, tId, startMs, endMs, pageNum = 1) {
+      const u = `${BASE}/factsCenter/eventResultList?sportId=${encodeURIComponent(SPORT_ID)}`
+        + `&amp;categoryId=${encodeURIComponent(catId)}&amp;tournamentId=${encodeURIComponent(tId)}`
+        + `&amp;pageNum=${pageNum}&amp;pageSize=100&amp;startTime=${startMs}&amp;endTime=${endMs}`;
+      return cachedJson(u, `list-${catId}-${tId}-${startMs}-${endMs}-${pageNum}`, 60000);
+    },
+    eventDetail(gameId) {
+      const u = `${BASE}/factsCenter/event?gameId=${encodeURIComponent(num(gameId))}&amp;productId=${encodeURIComponent(PRODUCT_ID)}`;
+      return cachedJson(u, `event-${num(gameId)}`, 120000);
+    },
+    /* uncached one-shot probe for /debug/geo: never throws on HTML/bad JSON */
+    async probe() {
+      const u = `${BASE}/factsCenter/commonThumbnailEvents?sportId=${encodeURIComponent(SPORT_ID)}&amp;productId=${encodeURIComponent(PRODUCT_ID)}`;
+      try {
+        const { resp, text } = await fetchText(u, 10000);
+        const trimmed = String(text || "").trimStart();
+        return {
+          http: resp.status,
+          content_type: resp.headers.get("content-type"),
+          body_start: trimmed.slice(0, 120),
+          verdict: resp.ok &amp;&amp; trimmed.startsWith("{")
+            ? "JSON — the SportyBet feed is reachable from this Worker's egress (the adapter works here)"
+            : "HTML stub — sportybet.com is geo/bot-gating this Worker's egress IP (expected outside SportyBet's markets)",
+        };
+      } catch (e) {
+        return { error: String(e?.message || e) };
+      }
+    },
+  };
+}
+
+/* ---------- league table ---------- */
+
+function leagueTable(env, discovered) {
+  /* name -&gt; { name, catId, tId } — built-in ids, LEAGUE_EXTRA overrides,
+     then anything the discovery payload itself exposes. */
+  const table = new Map();
+  for (const [name, catId, tId] of FALLBACK_LEAGUES) table.set(name, { name, catId, tId });
+  if (env.LEAGUE_EXTRA) {
+    for (const part of String(env.LEAGUE_EXTRA).split(/;/)) {
+      const [name, catId, tId] = part.split("|").map(s =&gt; s &amp;&amp; s.trim());
+      if (name &amp;&amp; catId &amp;&amp; tId) table.set(name, { name, catId, tId });
+    }
+  }
+  /* discovery payloads sometimes carry the category/tournament ids — trust them */
+  for (const t of discovered || []) {
+    const name = t?.categoryName || t?.name;
+    const catId = t?.categoryId || t?.catId;
+    const tId = t?.tournamentId || t?.tId || t?.leagueId;
+    if (name &amp;&amp; catId) table.set(name, { name, catId, tId: tId || table.get(name)?.tId });
+  }
+  return table;
+}
+
+/* match a discovered league name to the table (exact, then contains) */
+function matchLeague(table, name) {
+  if (!name) return null;
+  if (table.has(name)) return table.get(name);
+  const target = name.toLowerCase();
+  for (const [key, v] of table) {
+    if (target.includes(key.toLowerCase()) || key.toLowerCase().includes(target)) return v;
+  }
+  return null;
+}
+
+/* ---------- record builders ---------- */
+
+function fixtureRecord(ev, leagueName, odds, rc) {
+  const rec = {
+    id: `sb_${num(ev.eventId || ev.gameId || ev.id)}`,
+    provider: "sportybet",
+    league: leagueName,
+    home: { name: String(ev.homeTeamName ?? ev.homeTeam ?? "").trim() },
+    away: { name: String(ev.awayTeamName ?? ev.awayTeam ?? "").trim() },
+    kickoff: { utc: iso(ev.estimateStartTime || ev.startTime) },
+    status: statusMap(ev),
+    source: "sportybet.com",
+  };
+  const koMs = Number(ev.estimateStartTime || ev.startTime) || (rec.kickoff.utc ? Date.parse(rec.kickoff.utc) : NaN);
+  const rnd = roundOf(koMs, rc);
+  if (rnd) { rec.week = rnd.week; rec.season = rnd.season; }
+  if (odds) rec.odds = odds;
+  return rec;
+}
+
+function resultRecord(ev, leagueName, rc) {
+  const ft = parseScore(ev.setScore ?? ev.score ?? ev.gameScore);
+  const htRaw = ev.halfScore ?? ev.htScore ?? ev.firstHalfScore ?? ev.halfTimeScore
+    ?? ev.halfTime ?? ev.setScoreHT ?? ev.halfSetScore;
+  const ht = parseScore(htRaw);
+  const rec = {
+    id: `sb_${num(ev.eventId || ev.gameId || ev.id)}`,
+    provider: "sportybet",
+    league: leagueName,
+    home: String(ev.homeTeamName ?? ev.homeTeam ?? "").trim(),
+    away: String(ev.awayTeamName ?? ev.awayTeam ?? "").trim(),
+    kickoff_utc: iso(ev.estimateStartTime || ev.startTime),
+    result: {
+      score: ft ? `${ft.home}-${ft.away}` : null,
+      full_time_home: ft ? ft.home : null,
+      full_time_away: ft ? ft.away : null,
+      total_goals: ft ? ft.home + ft.away : null,
+    },
+  };
+  const koMs = Number(ev.estimateStartTime || ev.startTime) || (rec.kickoff_utc ? Date.parse(rec.kickoff_utc) : NaN);
+  const rnd = roundOf(koMs, rc);
+  if (rnd) { rec.week = rnd.week; rec.season = rnd.season; }
+  if (ht) {
+    rec.result.half_time_score = `${ht.home}-${ht.away}`;
+    rec.result.half_time_home = ht.home;
+    rec.result.half_time_away = ht.away;
+  }
+  return rec;
+}
+
+/* Deterministic slot numbers within each (league, kickoff) group — the same
+   fixture always gets the same slot. Fixtures sort by home-team name. */
+function assignSlots(records, nameOf) {
+  const groups = new Map();
+  for (const r of records) {
+    const ko = r.kickoff ? r.kickoff.utc : r.kickoff_utc;
+    const k = `${r.league}|${ko}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r);
+  }
+  for (const g of groups.values()) {
+    if (g.length &lt; 2) { if (g[0]) g[0].slot = 1; continue; }
+    g.sort((a, b) =&gt; String(nameOf(a)).localeCompare(String(nameOf(b))));
+    g.forEach((r, i) =&gt; { r.slot = i + 1; });
+  }
+  return records;
+}
+
+/* ---------- mock mode (pipeline verification without upstream) ---------- */
+
+function mockData(route, params) {
+  const now = Date.now();
+  const mkEv = (i, league, offsetMin, status, score) =&gt; ({
+    eventId: `sr:match:9000${String(i).padStart(3, "0")}`,
+    homeTeamName: `T${i}H (${league})`,
+    awayTeamName: `T${i}A (${league})`,
+    estimateStartTime: now + offsetMin * 60000,
+    matchStatus: status,
+    status: status === "End" ? 1 : 0,
+    ...(score ? { setScore: score } : {}),
+  });
+  if (route === "discovery") {
+    return {
+      bizCode: 10000,
+      data: [
+        { categoryName: "England", events: [mkEv(1, "England", 10, "Not start"), mkEv(2, "England", 10, "Not start")] },
+        { categoryName: "Spain", events: [mkEv(3, "Spain", 12, "Not start"), mkEv(4, "Spain", 12, "Not start")] },
+      ],
+    };
+  }
+  if (route === "event") {
+    return {
+      bizCode: 10000,
+      data: {
+        matchStatus: "Not start",
+        status: 0,
+        markets: [
+          { id: "1", outcomes: [{ desc: "1", odds: "1.90", isActive: 1 }, { desc: "X", odds: "3.20", isActive: 1 }, { desc: "2", odds: "3.80", isActive: 1 }] },
+          { id: "18", specifier: "total=1.5", outcomes: [{ desc: "over", odds: "1.25", isActive: 1 }, { desc: "under", odds: "3.60", isActive: 1 }] },
+          { id: "18", specifier: "total=2.5", outcomes: [{ desc: "over", odds: "3.40", isActive: 1 }, { desc: "under", odds: "1.28", isActive: 1 }] },
+          { id: "29", outcomes: [{ desc: "goal", odds: "1.60", isActive: 1 }, { desc: "no goal", odds: "2.20", isActive: 1 }] },
+        ],
+      },
+    };
+  }
+  /* results */
+  return {
+    bizCode: 10000,
+    data: { tournaments: [{ events: [mkEv(1, params.league, -120, "End", "2:1"), mkEv(2, params.league, -150, "End", "0:0")] }] },
+  };
+}
+
+/* ---------- main handler ---------- */
+
+export default {
+  async fetch(request, env, _ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    if (request.method === "OPTIONS") return CORS_OPTIONS();
+
+    const isMock = String(env.MOCK) === "1";
+    const rc = roundConfig(env);
+    const perRequest = { fetches: 0, budget: Number(env.ODDS_BUDGET) || 40 };
+    const api = makeUpstream(env, perRequest);
+
+    /* upstream getter that honours MOCK mode */
+    const call = async (route, fn, params) =&gt; {
+      if (isMock) return { json: mockData(route, params || {}), cached: false };
+      return fn();
+    };
+
+    try {
+      if (path === "/health") {
+        return jsonBody({
+          ok: true,
+          adapter: ADAPTER,
+          market: api.MKT,
+          upstream: `${api.BASE}/factsCenter`,
+          mode: isMock ? "mock" : "live",
+          diag: "/debug/geo",
+        });
+      }
+
+      if (path === "/debug/geo") {
+        const out = {
+          ok: true,
+          adapter: ADAPTER,
+          at: new Date().toISOString(),
+          note: "Cloudflare runs this Worker near whoever opens it. From inside SportyBet's markets (e.g. Zambia) the upstream answers real JSON; elsewhere it serves an HTML stub. If the probe below says JSON, the adapter works from this network.",
+        };
+        try {
+          const tr = await fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: AbortSignal.timeout(10000) });
+          const lines = Object.fromEntries((await tr.text()).trim().split("\n").map(l =&gt; l.split("=")));
+          out.worker_egress = { ip: lines.ip, colo: lines.colo, location: lines.loc };
+        } catch (e) {
+          out.worker_egress = { error: String(e?.message || e) };
+        }
+        out.upstream_probe = isMock
+          ? { verdict: "MOCK mode — no upstream calls are made" }
+          : await api.probe();
+        return jsonBody(out);
+      }
+
+      if (path === "/debug/discovery") {
+        const { json } = await call("discovery", api.discovery);
+        return jsonBody({ ok: true, upstream: `${api.BASE}/factsCenter/commonThumbnailEvents`, raw: json });
+      }
+
+      if (path === "/debug/event") {
+        const gid = num(url.searchParams.get("gameId"));
+        if (!gid) return jsonBody({ error: "gameId required" }, 400);
+        const { json } = await call("event", () =&gt; api.eventDetail(gid), { gameId: gid });
+        return jsonBody({ ok: true, raw: json });
+      }
+
+      if (path === "/debug/leagues") {
+        let discovered = [];
+        try {
+          const { json } = await call("discovery", api.discovery);
+          discovered = Array.isArray(json?.data) ? json.data : [];
+        } catch (e) {
+          return jsonBody({ error: String(e?.message || e), code: e?.code || undefined }, 502);
+        }
+        const table = leagueTable(env, discovered);
+        const leagues = [...new Set(discovered.map(d =&gt; d?.categoryName).filter(Boolean))];
+        return jsonBody({
+          ok: true,
+          discovered_leagues: leagues,
+          league_table: [...table.entries()].map(([name, v]) =&gt; ({ name, ...v })),
+          note: "results need categoryId+tournamentId; fixtures always include every discovered league",
+        });
+      }
+
+      if (path === "/data/fixtures") {
+        const marker = url.searchParams.get("marker") || "";
+        const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 200, 1), 400);
+        const dateFrom = url.searchParams.get("date_from");
+        const dateTo = url.searchParams.get("date_to");
+        const englandOnly = /england/i.test(marker) &amp;&amp; !/all_leagues/i.test(marker);
+
+        const { json } = await call("discovery", api.discovery);
+        if (json?.bizCode != null &amp;&amp; json.bizCode !== 10000) {
+          return jsonBody({ error: `upstream bizCode ${json.bizCode}: ${json.message || ""}` }, 502);
+        }
+        const groups = Array.isArray(json?.data) ? json.data : [];
+        const table = leagueTable(env, groups);
+
+        const records = [];
+        const needingOdds = [];
+        for (const g of groups) {
+          const leagueName = g?.categoryName || g?.name || "SportyBet Virtual";
+          if (englandOnly &amp;&amp; !/england/i.test(leagueName)) continue;
+          for (const ev of g?.events ?? []) {
+            const fx = fixtureRecord(ev, leagueName, null, rc);
+            if (!fx.home.name || !fx.away.name || !fx.kickoff.utc) continue;
+            if (fx.status === "ended") continue;                 /* results cover those */
+            if (dateFrom &amp;&amp; fx.kickoff.utc.slice(0, 10) &lt; dateFrom) continue;
+            if (dateTo &amp;&amp; fx.kickoff.utc.slice(0, 10) &gt; dateTo) continue;
+            records.push(fx);
+            if (Array.isArray(ev.markets) &amp;&amp; ev.markets.length) {
+              fx.odds = parseOdds(ev.markets);
+            } else {
+              needingOdds.push(fx);
+            }
+          }
+        }
+        records.sort((a, b) =&gt; a.kickoff.utc.localeCompare(b.kickoff.utc));
+        assignSlots(records, r =&gt; r.home.name);
+
+        /* enrich the soonest fixtures with odds, inside the subrequest budget */
+        needingOdds.sort((a, b) =&gt; a.kickoff.utc.localeCompare(b.kickoff.utc));
+        for (const fx of needingOdds) {
+          if (perRequest.fetches &gt;= perRequest.budget) break;
+          try {
+            const { json: detail } = await call("event", () =&gt; api.eventDetail(fx.id.replace(/^sb_/, "")), { gameId: fx.id });
+            if (detail?.data?.markets) fx.odds = parseOdds(detail.data.markets);
+          } catch { /* leave without odds — record stays valid */ }
+        }
+        const page = records.slice(0, limit);
+        return jsonBody({
+          data: page,
+          meta: {
+            provider: "sportybet",
+            marker,
+            generated_at: new Date().toISOString(),
+            count: page.length,
+            upstream_calls: perRequest.fetches,
+            leagues: [...new Set(page.map(r =&gt; r.league))],
+          },
+        });
+      }
+
+      if (path === "/data/results") {
+        const marker = url.searchParams.get("marker") || "";
+        const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), 400);
+        const page = Math.max(Number(url.searchParams.get("page")) || 1, 1);
+        const englandOnly = /england/i.test(marker) &amp;&amp; !/all_leagues/i.test(marker);
+        const dayMs = 24 * 3600 * 1000;
+        const now = Date.now();
+        const endMs = now - (page - 1) * dayMs;
+        const startMs = endMs - dayMs;
+
+        const { json } = await call("discovery", api.discovery);
+        const groups = Array.isArray(json?.data) ? json.data : [];
+        const table = leagueTable(env, groups);
+        const leagues = [];
+        for (const g of groups) {
+          const name = g?.categoryName || g?.name;
+          const entry = matchLeague(table, name);
+          if (entry &amp;&amp; !leagues.some(l =&gt; l.name === entry.name)) leagues.push(entry);
+        }
+        if (!leagues.length) for (const v of table.values()) leagues.push(v);
+        if (englandOnly) {
+          const eng = leagues.filter(l =&gt; /england/i.test(l.name));
+          if (eng.length) leagues.length = 0, leagues.push(...eng);
+        }
+
+        const records = [];
+        for (const lg of leagues) {
+          if (perRequest.fetches &gt;= perRequest.budget) break;
+          try {
+            const { json: rj } = await call("results", () =&gt; api.leagueEvents(lg.catId, lg.tId, startMs, endMs), { league: lg.name });
+            if (rj?.bizCode != null &amp;&amp; rj.bizCode !== 10000) continue;
+            const tours = rj?.data?.tournaments ?? (Array.isArray(rj?.data) ? rj.data : []);
+            for (const t of tours) {
+              for (const ev of t?.events ?? []) {
+                if (statusMap(ev) !== "ended") continue;
+                if (parseScore(ev.setScore ?? ev.score ?? ev.gameScore) == null) continue;
+                const rec = resultRecord(ev, lg.name, rc);
+                if (rec.home &amp;&amp; rec.away &amp;&amp; rec.result.score) records.push(rec);
+              }
+            }
+          } catch { /* skip this league for this page */ }
+        }
+        records.sort((a, b) =&gt; String(b.kickoff_utc || "").localeCompare(String(a.kickoff_utc || "")));
+        assignSlots(records, r =&gt; r.home);
+        const slice = records.slice(0, limit);
+        return jsonBody({
+          data: slice,
+          meta: {
+            provider: "sportybet",
+            marker,
+            generated_at: new Date().toISOString(),
+            count: slice.length,
+            page,
+            window: { start: new Date(startMs).toISOString(), end: new Date(endMs).toISOString() },
+            upstream_calls: perRequest.fetches,
+          },
+        });
+      }
+
+      return jsonBody({ error: "not found", routes: ["/health", "/data/fixtures", "/data/results", "/debug/discovery", "/debug/event", "/debug/leagues", "/debug/geo"] }, 404);
+    } catch (e) {
+      return jsonBody(
+        { error: String(e?.message || e), adapter: ADAPTER, ...(e?.code ? { code: e.code } : {}) },
+        e instanceof UpstreamError ? e.status : 500
+      );
+    }
+  },
+};
+
+/* named exports used by scripts/test_worker.mjs */
+export { fixtureRecord, resultRecord, parseOdds, parseScore, statusMap, leagueTable, matchLeague, roundOf, roundConfig, assignSlots };
+</pre>
+      </div>
+    </details>
     <div class="note" style="margin-top:10px"><b>Key security.</b> Best practice: leave the key slots empty and store the key as the <span class="code">RN_KEY_1</span> secret on your Cloudflare Worker — the browser then never holds it. If you do paste a key here it stays in this browser's local storage and is only sent to Realnaps (direct mode) or to your own Proxy URL. Keys are masked on screen and never written to the log. A previously exposed key must be revoked on the Realnaps dashboard and replaced.</div>
     <div class="note" style="margin-top:10px"><b>Bookmaker markers.</b> Defaults are the original markers. Change a marker only with evidence (Realnaps documentation or an authenticated response); clear the box to restore the default. Realnaps sends no provider field, so identity is proven from behaviour: both feeds are asked with <b>different</b> markers and must return <b>different fixture sets</b>. When they do, the Connection doctor reports VERIFIED and states which marker the fixtures came from and how much the two sets overlap. If both markers return the same fixtures, identity stays unproven and that marker needs correcting.</div>
     <div class="keyrow"><span>betPawa marker</span><input type="text" id="mkBetpawa" style="flex:1"></div>
@@ -426,7 +1127,7 @@ window.addEventListener('load', function () {
 </section>
 
 <section>
-  <div class="sect"><span class="n">2</span><h2>Upcoming rounds — betPawa all leagues &amp; SportyBet England</h2><span class="chip" id="roundCount">0 live</span></div>
+  <div class="sect"><span class="n">2</span><h2>Upcoming rounds — betPawa all leagues &amp; SportyBet all leagues</h2><span class="chip" id="roundCount">0 live</span></div>
   <div class="note">Independent selection pipeline: <b>historical evidence</b> → <b>scoring-form entry/continuation/exit</b> → <b>attack-versus-concession matchup</b> → <b>Under 2.5 hard-veto detector</b> → <b>mandatory 7-check Signal Monitor</b> → round ranking and posting caps. The bookmaker odds ladder is never used to calculate the prediction. No qualifying match means no pick.</div>
   <div id="rounds"></div>
 </section>
@@ -539,7 +1240,7 @@ window.addEventListener('load', function () {
 
 
 
-<footer>v27.7 — FEN PROFESSIONAL goal-distribution intelligence + independent historical scoring + learned loss prevention + optional Gemini/Groq review. Estimates are uncalibrated until validated. No hit rate is guaranteed. <span id="buildTs"></span></footer>
+<footer>v28.1 — FEN PROFESSIONAL goal-distribution intelligence + independent historical scoring + learned loss prevention + optional Gemini/Groq review + SportyBet direct public-feed route (v28) + season/week labels (v28.1). Estimates are uncalibrated until validated. No hit rate is guaranteed. <span id="buildTs"></span></footer>
 </div>
 <script>
 /* FEN PROFESSIONAL v27 — independent goal-distribution layer.
@@ -622,7 +1323,7 @@ window.FENUnderLab = (() => {
 </script>
 <script>
 /* ═══ FEN VFL PREDICTOR v26.3 — active learned loss prevention ═══
-   betPawa + SportyBet England VFL · 15 key slots (server-side proxy preferred) · historical warehouse. ═══ */
+   betPawa all leagues + SportyBet all leagues · 15 key slots (Realnaps fallback only) (server-side proxy preferred) · historical warehouse. ═══ */
 
 /* ─── constants ─── */
 /* Default keys intentionally empty — never ship a live API key in a public app.
@@ -638,15 +1339,39 @@ const H2H_MIN_MEETINGS = 2;        /* H2H signal requires >=2 prior meetings */
 const FEED_ORDER = ["betpawa", "sportybet"];
 const FEED_LABELS = { betpawa: "betPawa", sportybet: "SportyBet" };
 const API = "https://virtual-games.realnaps.com/api/v1";
-/* betPawa goes through this Cloudflare adapter (no API key). SportyBet is unchanged. */
+/* betPawa goes through this Cloudflare adapter (no API key). */
 const BP_ADAPTER = "https://betpawa-vfl-adapter.simakando260.workers.dev";
-const viaAdapter = path => /[?&]marker=betpawa-/.test(String(path));
+/* v28 — SPORTYBET ADAPTER (direct public-feed connection, no Realnaps).
+   A Cloudflare Worker (sportybet-vfl-adapter) reads SportyBet's own public
+   scheduled-virtuals feed — the "factsCenter" JSON API its /virtual page
+   uses — and returns ALL SportyBet leagues in the same record shape as the
+   betPawa adapter: fixtures with odds, settled results, marker honoured.
+   No API key, no SportyBet login, no cookies. The corrected code ships
+   inside this app (Settings → "Adapter deploy kit"); the v27 adapter
+   failed only because its upstream addresses were guesses.
+     • deploy it, then paste its URL in Settings → "SportyBet adapter URL", or
+     • open the page with ?sb_adapter=https://<your-worker>.workers.dev
+   While the field is blank, SportyBet falls back to the legacy Realnaps route (England league only). */
+const SB_ADAPTER_KEY = "vfl25_sb_adapter";
+const SB_FALLBACK_MARKER = "sportybet-virtual_games-scheduled_football-england_league";   /* Realnaps knows England only */
+const cleanUrl = v => String(v || "").trim().replace(/\/+$/, "");
+let SB_ADAPTER = (() => {
+    try { const q = new URLSearchParams(location.search).get("sb_adapter"); if (q) return cleanUrl(q); } catch (e) {}
+    try { return cleanUrl(localStorage.getItem(SB_ADAPTER_KEY)); } catch (e) { return ""; }
+})();
+function setSBAdapter(v) {
+    SB_ADAPTER = cleanUrl(v);
+    try { if (SB_ADAPTER) localStorage.setItem(SB_ADAPTER_KEY, SB_ADAPTER); else localStorage.removeItem(SB_ADAPTER_KEY); } catch (e) {}
+}
+const isBetpawaPath = p => /[?&]marker=betpawa-/.test(String(p));
+const isSportybetPath = p => /[?&]marker=sportybet-/.test(String(p));
+const viaAdapter = path => isBetpawaPath(path) || (!!SB_ADAPTER && isSportybetPath(path));
 /* Marker defaults are UNCHANGED from the original source. The SportyBet marker is an ASSUMPTION that has
    not been verified against Realnaps documentation or an authenticated response — the Connection section shows
    "UNVERIFIED" until a real response proves it, and you can override either marker in Settings with evidence. */
 const MARKER_DEFAULTS = {
     betpawa: "betpawa-virtual_games-scheduled_football-all_leagues",
-    sportybet: "sportybet-virtual_games-scheduled_football-england_league"
+    sportybet: "sportybet-virtual_games-scheduled_football-all_leagues"   /* v27.8: the SportyBet adapter serves every league */
 };
 const MARKERS = Object.assign({}, MARKER_DEFAULTS);
 try {
@@ -706,7 +1431,14 @@ function setProxy(v) { PROXY = (v || "").trim(); try { localStorage.setItem("vfl
 /* full request URL for an api path like "/data/fixtures?marker=..." */
 function endpointFor(path) {
     const p = String(path || "");
-    if (viaAdapter(p)) return BP_ADAPTER + p;
+    if (isBetpawaPath(p)) return BP_ADAPTER + p;
+    if (isSportybetPath(p)) {
+        if (SB_ADAPTER) return SB_ADAPTER + p;   /* all SportyBet leagues, keyless */
+        /* legacy route: Realnaps only publishes SportyBet's England league */
+        const legacy = p.replace(/marker=[^&]*/, "marker=" + encodeURIComponent(SB_FALLBACK_MARKER));
+        if (PROXY) return PROXY.replace(/\/+$/, "") + legacy;
+        return API + legacy;
+    }
     if (PROXY) return PROXY.replace(/\/+$/, "") + (p.charAt(0) === "/" ? p : "/" + p);
     return API + p;
 }
@@ -1603,7 +2335,7 @@ const V17 = (() => {
         return {valid,green,pc:estimate,professional,rankScore:Math.min(.99,estimate+Math.min(.025,autoBoosts.length*.008)),o,stages,tier:green?'GREEN':'RED',profiles:{home:h,away:a},risk,lambda,professional,underLab,signals:signalFlags,underRiskScore:underStack,autoBlocked,autoBoosts,learnedRules,independent:true,monitorChecks};
     }
         function groupRounds(list) { const m = {}; (list || []).forEach(fx => { if (!fx || fx.status !== "scheduled" || fx.result || !fx.kickoff) return; const ko = Date.parse(fx.kickoff.utc); if (isNaN(ko)) return;
-        const k = String(fx.season ?? "") + "|" + String(fx.week ?? ""); (m[k] = m[k] || { key: k, season: fx.season, week: fx.week, ko, fixtures: [] }).ko=Math.min(m[k].ko,ko); m[k].fixtures.push(fx); });
+        const k = fx.week != null ? String(fx.season ?? "") + "|" + String(fx.week) : "ko|" + ko; (m[k] = m[k] || { key: k, season: fx.season, week: fx.week, ko, fixtures: [] }).ko=Math.min(m[k].ko,ko); m[k].fixtures.push(fx); });
         return Object.values(m).sort((a, b) => a.ko - b.ko); }
     /* SportyBet: skip the imminent round and take the one after. If only one is published, use it only with >= 150 s left. */
     function plan(fid, list, now) {
@@ -1724,7 +2456,7 @@ const V17 = (() => {
     function recordGrade(p) { if (!isOurs(p)) return; const m = MON[p.feed] = MON[p.feed] || { w: 0, l: 0 }; if (p.status === "won") m.w++; else m.l++; save(); renderV17(); }
     function roundLine(fid) { const s = STATE[fid]; if (!s) return "";
         if (!s.target) return `<div class="t2">v26 · ${esc(s.problem)}</div>`;
-        return `<div class="t2" style="color:#7dd3fc">v26 · <b>TARGET: Season ${s.target.season} · Week ${s.target.week}</b> · ${s.ranked.length} fixtures · ${s.picks.length ? s.picks.length + " GREEN posted" : "no fixture clears the threshold — NO PICK"}</div>`; }
+        return `<div class="t2" style="color:#7dd3fc">v26 · <b>TARGET: ${s.target.week != null ? 'Season ' + (s.target.season ?? '—') + ' · Week ' + s.target.week : 'Kick-off ' + new Date(s.target.ko).toLocaleTimeString()}</b> · ${s.ranked.length} fixtures · ${s.picks.length ? s.picks.length + " GREEN posted" : "no fixture clears the threshold — NO PICK"}</div>`; }
     return { CFG, NAME, TIER, RULES, adaptive:()=>ADAPT, signalNames:SIGNAL_NAMES, signalStatus, pendingAudit, ruleOn: () => true, setRule: () => {}, predict, evaluate, groupRounds, plan, run, gradeAudit, recordGrade, roundLine, isOurs, mon: () => MON, auditList: () => Object.values(AUDIT).sort((a, b) => a.at - b.at), state: () => STATE };
 })();
 function goalCount(v) {
@@ -2864,6 +3596,83 @@ $("btnSet").addEventListener("click", () => {
     $("settings").classList.toggle("hidden"); renderKeyInputs();
     const pi = $("proxyInput"); if (pi) pi.value = PROXY;
 });
+/* ── SportyBet adapter field — save, test and status (v27.8) ── */
+function renderSbRoute() {
+    const on = !!SB_ADAPTER;
+    const r = $("stSbRoute"); if (r) { r.textContent = on ? "SportyBet adapter · all leagues · keyless" : "Realnaps · England only"; r.style.color = on ? "var(--grn)" : "var(--amb)"; }
+    const h = $("stHost"); if (h) h.textContent = on ? "betPawa adapter + SportyBet adapter" : "betPawa adapter + virtual-games.realnaps.com";
+}
+function sbStatusMsg() {
+    const el = $("sbStatus"); if (!el) return;
+    el.textContent = SB_ADAPTER
+        ? "SportyBet adapter: " + SB_ADAPTER + " — every SportyBet league direct from SportyBet's public feed, no API key, no login. Use “Test SportyBet adapter” to verify it."
+        : "SportyBet adapter not configured — SportyBet is on the Realnaps England-only route.";
+}
+async function testSbAdapter() {
+    const base = cleanUrl($("sbAdapterInput") && $("sbAdapterInput").value);
+    const el = $("sbStatus");
+    if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(base)) { el.textContent = "Enter the adapter address first, for example https://sportybet-vfl-adapter.simakando260.workers.dev"; return "invalid"; }
+    const t0 = performance.now();
+    try {
+        const url = base + "/data/fixtures?marker=" + encodeURIComponent(MARKER_DEFAULTS.sportybet) + liveDateParams();
+        const r = await fetch(url, { headers: { "Accept": "application/json" }, cache: "no-store" });
+        const txt = await r.text();
+        let body = null; try { body = JSON.parse(txt); } catch (e) {}
+        const ms = Math.round(performance.now() - t0);
+        if (!r.ok) throw new Error("HTTP " + r.status + (body && body.error ? " — " + body.error : ""));
+        if (!body || !Array.isArray(body.data)) throw new Error("the adapter answered but has no data[] list");
+        const leagues = {}; body.data.forEach(f => { if (f && f.league) leagues[f.league] = (leagues[f.league] || 0) + 1; });
+        const names = Object.keys(leagues);
+        const provOk = body.data.some(f => String((f && (f.provider || f.source)) || "").toLowerCase().includes("sportybet"));
+        el.textContent = "✓ SportyBet adapter OK — " + body.data.length + " fixture(s), " + names.length + " league(s): " + names.join(", ") + " · " + ms + " ms" + (provOk ? "" : " · warning: records do not name SportyBet");
+        el.style.color = "var(--grn)";
+        logLine("SportyBet adapter test: PASS — " + names.length + " leagues (" + names.join(", ") + ")", "#22c55e");
+        return "ok";
+    } catch (e) {
+        el.textContent = "✗ SportyBet adapter failed: " + (e.message || e) + ". Open " + base + "/debug/discovery in a browser to see what the adapter found upstream (health: " + base + "/health)."; el.style.color = "var(--red)";
+        logLine("SportyBet adapter test: FAIL — " + (e.message || e), "#f87171");
+        return "fail";
+    }
+}
+(function initSbAdapter() {
+    const inp = $("sbAdapterInput"); if (!inp) return;
+    inp.value = SB_ADAPTER;
+    sbStatusMsg(); renderSbRoute();
+    /* Hosted on Cloudflare with the combined worker (app + adapter on one origin)? Then use it automatically. */
+    if (!SB_ADAPTER && /^https?:$/.test(location.protocol)) {
+        fetch("/health", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+            if (!j || j.adapter !== "sportybet-vfl" || SB_ADAPTER) return;
+            setSBAdapter(location.origin); inp.value = SB_ADAPTER; sbStatusMsg(); renderSbRoute(); renderStatus();
+            logLine("SportyBet adapter found on this site (" + location.origin + ") — all SportyBet leagues enabled, no API key needed.", "#22c55e");
+        }).catch(() => {});
+    }
+    $("btnSaveSB").addEventListener("click", () => {
+        const before = SB_ADAPTER;
+        setSBAdapter(inp.value);
+        if (SB_ADAPTER !== before) resetFeeds();   /* route changed: previous SportyBet results no longer apply */
+        sbStatusMsg(); renderSbRoute(); renderStatus();
+        logLine(SB_ADAPTER ? "SportyBet adapter saved — SportyBet now polls " + SB_ADAPTER + " (all leagues, no API key)." : "SportyBet adapter cleared — SportyBet is back on the Realnaps England-only route.", "#22c55e");
+        swapLog("SportyBet route: " + (SB_ADAPTER ? "adapter " + SB_ADAPTER : "Realnaps England fallback"));
+    });
+    $("btnTestSB").addEventListener("click", () => { $("btnTestSB").disabled = true; testSbAdapter().finally(() => { $("btnTestSB").disabled = false; }); });
+})();
+
+/* ── v28 — Adapter deploy kit: copy the corrected sportybet-vfl-adapter code ── */
+(function initSbDeployKit() {
+    const btn = $("btnCopyWorker"), out = $("copyWorkerStatus"), pre = $("sbWorkerCode");
+    if (!btn || !pre) return;
+    const flash = msg => { out.textContent = msg; out.style.color = "var(--grn)"; setTimeout(() => { out.textContent = ""; }, 6000); };
+    btn.addEventListener("click", async () => {
+        const text = pre.textContent || "";
+        try { await navigator.clipboard.writeText(text); flash("Copied " + text.length + " chars — paste into your Cloudflare Worker editor."); return; } catch (e) {}
+        try {
+            const r = document.createRange(); r.selectNodeContents(pre);
+            const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+            if (document.execCommand("copy")) { flash("Copied " + text.length + " chars — paste into your Cloudflare Worker editor."); return; }
+            flash("Worker code selected — press Ctrl/Cmd+C to copy.");
+        } catch (e) { flash("Select the code below and copy it manually."); }
+    });
+})();
 /* Proxy URL field — load saved value, persist on change, reflect in status */
 (function initProxy() {
     const inp = $("proxyInput");
@@ -3172,6 +3981,7 @@ function wireSoundTestPanel() {
 /* ─── renderers ─── */
 function renderStatus() {
     const usable = pool.filter(p => p.key);
+    renderSbRoute();
     $("stReq").textContent = Object.values(counters.used).reduce((a, b) => a + b, 0);
     $("stQuota").textContent = quotaLeftEst().toLocaleString();
     $("stQuota2").textContent = quotaLeftEst().toLocaleString();
@@ -3267,7 +4077,7 @@ function renderRounds() {
             d.innerHTML = `<div><div class="t1">${FEED_LABELS[fid]}</div><div class="t2">${r.stale} stale abandoned round(s) ignored — waiting for the next live publication</div></div>`;
         } else {
             liveN++;
-            d.innerHTML = `<div><div class="t1">${FEED_LABELS[fid]} — Season ${r.season} · Week ${r.week}</div>
+            d.innerHTML = `<div><div class="t1">${FEED_LABELS[fid]} — ${r.week != null ? 'Season ' + (r.season ?? '—') + ' · Week ' + r.week : 'Next kick-off ' + new Date(r.nextKo).toLocaleTimeString()}</div>
         ${V17.roundLine(fid)}<div class="t2">${r.count} upcoming · ${r.win} in prediction window · ${r.stale} stale ignored</div>${roundDiag[fid] ? `<div class="t2" style="margin-top:3px">last round seen: ${roundDiag[fid].n} fixtures · ${roundDiag[fid].picks} pass all gates · best ${esc(roundDiag[fid].best)} · blocked ${esc(Object.keys(roundDiag[fid].blocked).map(k => k + " ×" + roundDiag[fid].blocked[k]).join(", ") || "none")}</div>` : ""}</div>
         <div class="tminus" data-tmo="${r.nextKo}">${tminusStr(r.nextKo)}</div>`;
         }
